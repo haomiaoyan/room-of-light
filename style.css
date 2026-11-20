@@ -33,6 +33,7 @@ html, body {
 }
 
 .meta h1 {
+  font-family: "Songti SC", "Source Han Serif SC", "SimSun", serif;
   font-size: 26px;
   font-weight: 300;
   letter-spacing: 0.3em;
