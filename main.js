@@ -1,11 +1,15 @@
-// 光的房间 — main.js（装配：节气轮盘 + 状态 + 事件 + rAF 独占循环）
-
-// 错误捕获浮层（调试用：任何未捕获异常直接显示在页面上）
+// 调试浮层（临时）：error / click / keydown 事件流可视化
+var dbgEl = null;
+function debugLog(msg) {
+  if (!dbgEl) {
+    dbgEl = document.createElement('pre');
+    dbgEl.style.cssText = 'position:fixed;top:8px;left:8px;z-index:99;color:#a8e8c8;background:#0a1a12;padding:10px 14px;font-size:13px;max-width:70vw;white-space:pre-wrap;border:1px solid #1e4a30';
+    document.body.appendChild(dbgEl);
+  }
+  dbgEl.textContent = msg + '\n' + dbgEl.textContent.split('\n').slice(0, 5).join('\n');
+}
 window.addEventListener('error', function (ev) {
-  var el = document.createElement('pre');
-  el.style.cssText = 'position:fixed;top:8px;left:8px;z-index:99;color:#ff9aa8;background:#200a0a;padding:10px 14px;font-size:13px;max-width:70vw;white-space:pre-wrap;border:1px solid #662';
-  el.textContent = 'JS ERROR: ' + ev.message + '\n@ ' + (ev.filename || '') + ':' + ev.lineno;
-  document.body.appendChild(el);
+  debugLog('JS ERROR: ' + ev.message + ' @' + (ev.filename || '').split('/').pop() + ':' + ev.lineno);
 });
 
 const state = {
