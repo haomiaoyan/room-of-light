@@ -1,5 +1,78 @@
-/* 光的房间 — style.css（正式版 · 电影光影方向） */
+/* 光的房间 — style.css（升级样张 · 电影光影方向） */
 * { margin: 0; padding: 0; box-sizing: border-box; }
+
+/* ============ 升级 1：展墙启动门 ============ */
+
+#vestibule {
+  position: fixed;
+  inset: 0;
+  z-index: 20;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: #0B0C10;
+  transition: opacity 0.9s var(--ease), visibility 0.9s var(--ease);
+}
+#vestibule.gone { opacity: 0; visibility: hidden; pointer-events: none; }
+
+.vest-inner { text-align: center; padding: 0 24px; }
+.vest-kicker {
+  font-size: 12px;
+  letter-spacing: 0.28em;
+  color: var(--ink-dim);
+  margin-bottom: 32px;
+}
+.vest-inner h1 {
+  font-family: var(--font-display);
+  font-size: clamp(64px, 11vw, 148px);
+  font-weight: 400;
+  letter-spacing: 0.18em;
+  line-height: 1.15;
+  color: var(--ink);
+}
+.vest-rule {
+  width: 64px;
+  height: 1px;
+  background: var(--gold);
+  margin: 36px auto;
+}
+.vest-poem {
+  font-family: var(--font-display);
+  font-size: clamp(18px, 2.6vw, 26px);
+  letter-spacing: 0.16em;
+  color: var(--gold);
+  margin-bottom: 48px;
+}
+#enterRoom {
+  padding: 14px 44px;
+  font-size: 14px;
+  letter-spacing: 0.3em;
+  text-indent: 0.3em;
+  font-family: inherit;
+  color: var(--bg);
+  background: var(--gold);
+  border: none;
+  cursor: pointer;
+  transition: filter var(--t-control) var(--ease), transform var(--t-control) var(--ease);
+}
+#enterRoom:hover { filter: brightness(1.14); }
+#enterRoom:active { transform: scale(0.97); }
+#enterRoom:focus-visible { outline: 2px solid var(--ink); outline-offset: 4px; }
+
+/* 入场编排：房间元素依次浮现（只动 opacity/transform） */
+body.scene-enter .meta,
+body.scene-enter #subsolar,
+body.scene-enter #panel,
+body.scene-enter #dial {
+  opacity: 0;
+  transform: translateY(18px);
+  animation: sceneRise 0.8s var(--ease-out) forwards;
+}
+body.scene-enter .meta { animation-delay: 0.15s; }
+body.scene-enter #subsolar { animation-delay: 0.3s; }
+body.scene-enter #panel { animation-delay: 0.45s; }
+body.scene-enter #dial { animation-delay: 0.6s; }
+@keyframes sceneRise { to { opacity: 1; transform: none; } }
 
 :root {
   /* 基础四色 — 00-philosophy.md §1.1 */
@@ -126,9 +199,9 @@ html, body {
 #dial {
   position: fixed;
   right: 22px;
-  bottom: 92px;
-  width: 196px;
-  height: 196px;
+  bottom: 88px;
+  width: 224px;   /* 原 196px：文字拥挤，放大让 24 节气呼吸 */
+  height: 224px;
   z-index: 6;
 }
 
@@ -217,7 +290,7 @@ html, body {
   position: fixed;
   right: 22px;
   top: 36px;
-  width: 160px;
+  width: 184px;  /* 原 160px 装不下 23.4N 标签，加宽避免溢出 */
   z-index: 6;
 }
 #subsolar svg { width: 100%; display: block; }
@@ -251,4 +324,9 @@ html, body {
   #ssMarker,
   #poem { transition: none; }
   html { scroll-behavior: auto; }
+  body.scene-enter .meta,
+  body.scene-enter #subsolar,
+  body.scene-enter #panel,
+  body.scene-enter #dial { animation: none; opacity: 1; transform: none; }
+  #vestibule { transition: none; }
 }

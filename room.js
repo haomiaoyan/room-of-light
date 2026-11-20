@@ -339,7 +339,9 @@ const RoomScene = (function () {
     // 视口变换
     scale = Math.min(W / (L + 200), H / (RH + 160));
     // 房间整体左移（用户要求：给右侧轮盘留出呼吸空间）
-    ox = (W - L * scale) / 2 - Math.min(64, W * 0.035);
+    // 房间左移：中等视口加大左移，给右侧轮盘/纬度仪让出通道，避免压在树上
+    const shift = W < 1600 ? Math.max(96, W * 0.07) : 64;
+    ox = (W - L * scale) / 2 - shift;
     oy = (H - RH * scale) / 2 - 14;
     ctx.save();
     ctx.translate(ox, oy);
@@ -437,18 +439,41 @@ const RoomScene = (function () {
         if (pTop.onFloor && pBot.onFloor) {
           const x1 = Math.max(0, pTop.x), x2 = Math.max(0, pBot.x);
           if (x2 > x1) {
-            const spot = ctx.createLinearGradient(0, RH - 44, 0, RH);
+            // 升级 2：柔边光斑——三段横向渐变（外晕 / 主体 / 核心亮线），不再是硬边矩形
+            const w = x2 - x1;
+            // 2a) 外晕：向光斑两侧各溢出 16px 的柔和泛光
+            const halo = ctx.createLinearGradient(x1 - 16, 0, x2 + 16, 0);
+            halo.addColorStop(0, 'rgba(' + sunStr + ',0)');
+            halo.addColorStop(0.12, 'rgba(' + sunStr + ',0.12)');
+            halo.addColorStop(0.88, 'rgba(' + sunStr + ',0.12)');
+            halo.addColorStop(1, 'rgba(' + sunStr + ',0)');
+            ctx.fillStyle = halo;
+            ctx.fillRect(x1 - 16, RH - 52, w + 32, 52);
+            // 2b) 主体：纵向三段，顶部柔化→中段实→底部亮
+            const spot = ctx.createLinearGradient(0, RH - 40, 0, RH);
             spot.addColorStop(0, 'rgba(' + sunStr + ',0)');
-            spot.addColorStop(1, 'rgba(' + sunStr + ',0.68)');
+            spot.addColorStop(0.35, 'rgba(' + sunStr + ',0.30)');
+            spot.addColorStop(0.85, 'rgba(' + sunStr + ',0.62)');
+            spot.addColorStop(1, 'rgba(' + sunStr + ',0.78)');
             ctx.fillStyle = spot;
-            ctx.fillRect(x1, RH - 44, x2 - x1, 44);
-            ctx.fillStyle = 'rgba(' + sunStr + ',0.85)';
-            ctx.fillRect(x1, RH - 2, x2 - x1, 2);
-            // 窗棂投影（竖梃 + 横梃）：光斑呈分割状
+            ctx.fillRect(x1, RH - 40, w, 40);
+            // 2c) 窗棂投影改为软影（渐变而非硬矩形）
             const midX = (x1 + x2) / 2;
-            ctx.fillStyle = shade(0.45);
-            ctx.fillRect(midX - 2.5, RH - 44, 5, 44);          // 竖梃
-            ctx.fillRect(x1, RH - 24, x2 - x1, 3);               // 横梃（地板视角）
+            const mullion = ctx.createLinearGradient(midX - 5, 0, midX + 5, 0);
+            mullion.addColorStop(0, shade(0));
+            mullion.addColorStop(0.5, shade(0.42));
+            mullion.addColorStop(1, shade(0));
+            ctx.fillStyle = mullion;
+            ctx.fillRect(midX - 5, RH - 40, 10, 40);
+            const cross = ctx.createLinearGradient(0, RH - 27, 0, RH - 21);
+            cross.addColorStop(0, shade(0));
+            cross.addColorStop(0.5, shade(0.38));
+            cross.addColorStop(1, shade(0));
+            ctx.fillStyle = cross;
+            ctx.fillRect(x1, RH - 27, w, 6);
+            // 2d) 核心亮线
+            ctx.fillStyle = 'rgba(' + sunStr + ',0.85)';
+            ctx.fillRect(x1, RH - 2, w, 2);
             // 夏：云影缓缓掠过光斑（明暗呼吸）
             if (seasonIdx === 1) {
               const wS = x2 - x1;
@@ -458,7 +483,7 @@ const RoomScene = (function () {
               sh.addColorStop(0.5, shade(0.30));
               sh.addColorStop(1, shade(0));
               ctx.fillStyle = sh;
-              ctx.fillRect(x1, RH - 44, wS, 44);
+              ctx.fillRect(x1, RH - 40, wS, 40);
             }
             // 树影：窗外树投进光斑的枝影（随季节疏密、随风摇）
             drawTreeShadow(x1, x2, state.t, seasonIdx);

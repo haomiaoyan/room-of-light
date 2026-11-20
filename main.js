@@ -252,6 +252,22 @@ function loop(now) {
   requestAnimationFrame(loop);
 }
 
+// ---------- 升级 1：展墙启动门 ----------
+const vestibule = document.getElementById('vestibule');
+const enterRoomBtn = document.getElementById('enterRoom');
+// 展墙期间房间控件不可聚焦（inert），避免键盘 Tab 到被遮挡的面板/轮盘
+const roomUI = ['panel', 'dial', 'subsolar'].map(function (id) { return document.getElementById(id); }).filter(Boolean);
+roomUI.forEach(function (el) { el.inert = true; });
+enterRoomBtn.addEventListener('click', function () {
+  if (vestibule.classList.contains('gone')) return;
+  document.getElementById('vestPoem').textContent = POEMS[state.term];
+  vestibule.classList.add('gone');
+  roomUI.forEach(function (el) { el.inert = false; });
+  document.body.classList.add('scene-enter');
+  // 入场动画播完后移除类（避免后续切换节气时重复触发）
+  setTimeout(function () { document.body.classList.remove('scene-enter'); }, 1600);
+});
+
 // ===== 点火 =====
 RoomScene.init(canvas);
 buildDial();
