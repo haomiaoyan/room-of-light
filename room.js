@@ -65,9 +65,12 @@ const RoomScene = (function () {
     for (let i = 0; i < 4; i++) {
       ctx.beginPath(); ctx.moveTo(26, RH - 220 + i * 44); ctx.lineTo(116, RH - 220 + i * 44); ctx.stroke();
       const n = 4 + (i % 2);
+      // 自适应间距：5 本层收窄步距，保证最后一本右缘 ≤ 书架内缘（修复溢出错位）
+      const step = n === 5 ? 16 : 19;
+      const bw = n === 5 ? 12 : 13;
       for (let j = 0; j < n; j++) {
         ctx.fillStyle = BOOKS[(i * 5 + j) % 5];
-        ctx.fillRect(32 + j * 19, RH - 220 + i * 44 + 8, 13, 32);
+        ctx.fillRect(31 + j * step, RH - 220 + i * 44 + 8, bw, 32);
       }
       ctx.fillStyle = DARK;
     }
