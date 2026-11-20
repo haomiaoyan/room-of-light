@@ -250,22 +250,23 @@ const RoomScene = (function () {
   }
 
   // ===== 树影：从窗洞投进室内的枝影（形态随季节疏密、随风摇） =====
+  // 影只能落在有直射光的地方：全部限定在光斑区间 [x1, x2] 内
   function drawTreeShadow(x1, x2, t, season) {
     const sway = Math.sin(t * 0.9) * 6;
     ctx.strokeStyle = 'rgba(5, 6, 10, 0.45)';
     ctx.lineWidth = 2.5;
     ctx.beginPath();
-    ctx.moveTo(L - 4, RH - 2);
-    ctx.quadraticCurveTo((L + x1) / 2, RH - 5, x1 + sway, RH - 7);
+    ctx.moveTo(x2, RH - 2);
+    ctx.quadraticCurveTo((x1 + x2) / 2, RH - 5, x1 + sway, RH - 7);
     ctx.stroke();
     ctx.beginPath();
-    ctx.moveTo(L * 0.82, RH - 3);
-    ctx.quadraticCurveTo((L * 0.82 + x1) / 2, RH - 9, x1 + 26 + sway, RH - 4);
+    ctx.moveTo(Math.max(x1, x2 - 30), RH - 3);
+    ctx.quadraticCurveTo((x1 + x2) / 2, RH - 9, x1 + 26 + sway, RH - 4);
     ctx.stroke();
     ctx.lineWidth = 1.6;
     ctx.beginPath();
-    ctx.moveTo(L * 0.7, RH - 2);
-    ctx.quadraticCurveTo((L * 0.7 + x1) / 2, RH - 12, x1 + 40 + sway, RH - 8);
+    ctx.moveTo(Math.max(x1, x2 - 55), RH - 2);
+    ctx.quadraticCurveTo((x1 + x2) / 2, RH - 12, x1 + 40 + sway, RH - 8);
     ctx.stroke();
     if (season !== 3) {
       ctx.fillStyle = 'rgba(5, 6, 10, 0.32)';
