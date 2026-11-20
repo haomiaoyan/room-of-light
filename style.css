@@ -97,10 +97,10 @@ html, body {
 
 #dial {
   position: fixed;
-  right: 26px;
-  bottom: 96px;
-  width: 176px;
-  height: 176px;
+  right: 22px;
+  bottom: 92px;
+  width: 196px;
+  height: 196px;
   z-index: 6;
 }
 

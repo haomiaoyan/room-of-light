@@ -58,14 +58,21 @@ function buildDial() {
     line.setAttribute('class', 'tick' + (major ? ' major' : ''));
     dialRing.appendChild(line);
 
-    // 节气名（径向朝外）
+    // 节气名（径向排列：字沿半径从外向内，切向只占一个字高——根治拥挤）
     const text = document.createElementNS(NS, 'text');
-    text.setAttribute('x', '100');
-    text.setAttribute('y', (cy - 68).toFixed(1));
     text.setAttribute('transform', 'rotate(' + a + ' ' + cx + ' ' + cy + ')');
     text.setAttribute('class', 'term' + (major ? ' major' : ''));
     text.setAttribute('data-term', i);
-    text.textContent = SunModel.termName(i);
+    text.setAttribute('x', '100');
+    text.setAttribute('y', major ? '36' : '40');
+    const chars = SunModel.termName(i).split('');
+    for (let k = 0; k < chars.length; k++) {
+      const ts = document.createElementNS(NS, 'tspan');
+      ts.setAttribute('x', '100');
+      ts.setAttribute('dy', k === 0 ? '0' : (major ? '13.5' : '11'));
+      ts.textContent = chars[k];
+      text.appendChild(ts);
+    }
     dialRing.appendChild(text);
 
     // 命中扇区（透明，供点击）
@@ -115,6 +122,16 @@ function buildDial() {
     const t = e.target.getAttribute && e.target.getAttribute('data-term');
     if (t !== null && t !== undefined) setTerm(parseInt(t, 10));
   });
+
+  // 滚轮换节气：在轮盘上滚动，向下=下一个，向上=上一个（130ms 节流防连滚跳格）
+  let wheelLock = 0;
+  document.getElementById('dial').addEventListener('wheel', function (e) {
+    e.preventDefault();
+    const now = Date.now();
+    if (now - wheelLock < 130) return;
+    wheelLock = now;
+    setTerm(state.term + (e.deltaY > 0 ? 1 : -1));
+  }, { passive: false });
 }
 
 // ===== 节气切换 =====
