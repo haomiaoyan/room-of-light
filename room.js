@@ -12,9 +12,33 @@ const RoomScene = (function () {
   // 窗棂：双扇窗，中间一根竖梃；横梃在窗中部 → 光斑呈"田"字分割
   const MULLION_Y = (WIN_TOP + WIN_BOT) / 2; // 横梃位置（光束内水平暗带）
 
-  const EDGE = 'rgba(205, 195, 175, 0.85)'; // 家具轮廓（提亮，暗部可读）
-  const DARK = 'rgba(32, 35, 44, 0.95)';     // 家具暗面（与背景拉开一档）
-  const FAINT = 'rgba(120, 115, 105, 0.35)'; // 房间轮廓
+  // ============ 材质 token — 01-token-table.md 的 C 对象（静态色集中定义） ============
+  const MAT = {
+    EDGE: 'rgba(205, 195, 175, 0.85)',   // 家具轮廓
+    DARK: 'rgba(32, 35, 44, 0.95)',      // 家具暗面
+    FAINT: 'rgba(120, 115, 105, 0.35)',  // 房间轮廓
+    BOOKS: ['rgba(140,80,70,0.9)', 'rgba(80,95,130,0.9)', 'rgba(160,130,75,0.9)', 'rgba(95,110,85,0.9)', 'rgba(130,90,110,0.9)'],
+    PICTURE: 'rgba(150, 145, 135, 0.6)', // 挂画山月
+    RUG: 'rgba(30, 26, 22, 0.85)',       // 地毯
+    RUG_EDGE: 'rgba(110, 100, 85, 0.4)',
+    PLANT: 'rgba(100, 130, 90, 0.7)',    // 盆栽枝叶
+    TRUNK: 'rgba(30, 30, 34, 0.95)',     // 树干
+    LEAF: ['rgba(200,110,55,0.9)', 'rgba(205,150,60,0.9)'], // 落叶
+    TREE: {
+      summer: ['rgba(46,84,58,.92)','rgba(52,92,62,.9)','rgba(40,76,52,.92)','rgba(58,100,66,.85)'],
+      spring: ['rgba(88,122,76,.75)','rgba(96,130,82,.7)','rgba(104,140,88,.65)'],
+      flower: 'rgba(235, 180, 195, 0.85)',
+      autumn: ['rgba(150,88,40,.88)','rgba(170,105,45,.82)','rgba(190,115,50,.75)'],
+    },
+    SHADOW: 'rgba(5, 6, 10, 0.45)',      // 树影枝线
+    SHADOW_LEAF: 'rgba(5, 6, 10, 0.32)', // 树影叶斑
+    WINDOW_FRAME: 'rgba(180, 175, 160, 0.6)',
+    INK: '#0B0C10',                       // 与 --bg 同源：窗棂暗带、云影遮罩
+    SNOW: 'rgba(235, 240, 250, 0.85)',
+    PETAL: { lit: 'rgba(255, 216, 226, 0.92)', dim: 'rgba(255, 195, 208, 0.72)' },
+  };
+  // 动态 alpha 色（随夜灯/积雪强度变化）：留函数，不进 MAT
+  const lampColor = (rgb, a) => 'rgba(' + rgb + ',' + a.toFixed(3) + ')';
 
   let cvs = null, ctx = null, W = 0, H = 0, dpr = 1, scale = 1, ox = 0, oy = 0;
 
@@ -51,7 +75,7 @@ const RoomScene = (function () {
       rot: Math.random() * Math.PI * 2,
       vr: (Math.random() - 0.5) * 2.4,
       s: 3 + Math.random() * 2.5,
-      col: Math.random() < 0.5 ? 'rgba(200,110,55,0.9)' : 'rgba(205,150,60,0.9)',
+      col: Math.random() < 0.5 ? MAT.LEAF[0] : MAT.LEAF[1],
     };
   }
   function makeSnow() {
@@ -113,14 +137,14 @@ const RoomScene = (function () {
 
   function furniture() {
     // ===== 7 件家具（暗部剪影 + 受光边缘） =====
-    ctx.fillStyle = DARK;
-    ctx.strokeStyle = EDGE;
+    ctx.fillStyle = MAT.DARK;
+    ctx.strokeStyle = MAT.EDGE;
     ctx.lineWidth = 1;
 
     // 1 书架（西墙）+ 书脊
     ctx.fillRect(26, RH - 220, 90, 220);
     ctx.strokeRect(26, RH - 220, 90, 220);
-    const BOOKS = ['rgba(140,80,70,0.9)', 'rgba(80,95,130,0.9)', 'rgba(160,130,75,0.9)', 'rgba(95,110,85,0.9)', 'rgba(130,90,110,0.9)'];
+    const BOOKS = MAT.BOOKS;
     for (let i = 0; i < 4; i++) {
       ctx.beginPath(); ctx.moveTo(26, RH - 220 + i * 44); ctx.lineTo(116, RH - 220 + i * 44); ctx.stroke();
       const n = 4 + (i % 2);
@@ -131,28 +155,28 @@ const RoomScene = (function () {
         ctx.fillStyle = BOOKS[(i * 5 + j) % 5];
         ctx.fillRect(31 + j * step, RH - 220 + i * 44 + 8, bw, 32);
       }
-      ctx.fillStyle = DARK;
+      ctx.fillStyle = MAT.DARK;
     }
 
     // 2 挂画（左墙上部）+ 山月内容
     ctx.fillRect(150, 60, 84, 60);
     ctx.strokeRect(150, 60, 84, 60);
-    ctx.strokeStyle = 'rgba(150, 145, 135, 0.6)';
+    ctx.strokeStyle = MAT.PICTURE;
     ctx.beginPath();
     ctx.moveTo(158, 106); ctx.lineTo(180, 82); ctx.lineTo(196, 98); ctx.lineTo(214, 76); ctx.lineTo(226, 76);
     ctx.stroke();
     ctx.beginPath(); ctx.arc(216, 74, 5, 0, Math.PI * 2); ctx.stroke();
-    ctx.strokeStyle = EDGE;
+    ctx.strokeStyle = MAT.EDGE;
 
     // 3 地毯（书桌下）+ 淡描边
-    ctx.fillStyle = 'rgba(30, 26, 22, 0.85)';
+    ctx.fillStyle = MAT.RUG;
     ctx.beginPath(); ctx.ellipse(L * 0.52 + 20, RH - 6, 150, 9, 0, 0, Math.PI * 2); ctx.fill();
-    ctx.strokeStyle = 'rgba(110, 100, 85, 0.4)';
+    ctx.strokeStyle = MAT.RUG_EDGE;
     ctx.stroke();
 
     // 4 书桌
     const dx = L * 0.52, dy = RH - 110;
-    ctx.fillStyle = DARK;
+    ctx.fillStyle = MAT.DARK;
     ctx.fillRect(dx, dy, 150, 8);
     ctx.strokeRect(dx, dy, 150, 8);
     ctx.fillRect(dx + 10, dy + 8, 8, 102);
@@ -162,11 +186,11 @@ const RoomScene = (function () {
     ctx.strokeRect(dx + 22, dy - 16, 34, 16);
 
     // 5 台灯（桌上）
-    ctx.strokeStyle = EDGE; ctx.lineWidth = 2;
+    ctx.strokeStyle = MAT.EDGE; ctx.lineWidth = 2;
     ctx.beginPath();
     ctx.moveTo(dx + 110, dy); ctx.lineTo(dx + 110, dy - 40); ctx.lineTo(dx + 128, dy - 40);
     ctx.stroke();
-    ctx.fillStyle = DARK;
+    ctx.fillStyle = MAT.DARK;
     ctx.beginPath(); ctx.moveTo(dx + 120, dy - 40); ctx.lineTo(dx + 136, dy - 40); ctx.lineTo(dx + 130, dy - 26); ctx.closePath();
     ctx.fill(); ctx.stroke();
 
@@ -182,7 +206,7 @@ const RoomScene = (function () {
     ctx.beginPath();
     ctx.moveTo(L - 120, RH); ctx.lineTo(L - 114, RH - 34); ctx.lineTo(L - 86, RH - 34); ctx.lineTo(L - 80, RH);
     ctx.closePath(); ctx.fill();
-    ctx.strokeStyle = 'rgba(100, 130, 90, 0.7)';
+    ctx.strokeStyle = MAT.PLANT;
     ctx.lineWidth = 1.5;
     // 主干
     ctx.beginPath(); ctx.moveTo(L - 100, RH - 34); ctx.lineTo(L - 100, RH - 76); ctx.stroke();
@@ -194,7 +218,7 @@ const RoomScene = (function () {
     ctx.stroke();
     // 顶部叶冠
     ctx.beginPath(); ctx.ellipse(L - 100, RH - 84, 12, 14, 0, 0, Math.PI * 2); ctx.stroke();
-    ctx.strokeStyle = EDGE; ctx.lineWidth = 1;
+    ctx.strokeStyle = MAT.EDGE; ctx.lineWidth = 1;
 
     // ===== 夜灯：日落后/日出前台灯自动点亮 =====
     drawLampNight(state.hour, state.term);
@@ -205,7 +229,7 @@ const RoomScene = (function () {
   function drawTree(t, season) {
     const bx = L + 42;
     const sway = Math.sin(t * 0.9) * 3;
-    ctx.strokeStyle = 'rgba(30, 30, 34, 0.95)';
+    ctx.strokeStyle = MAT.TRUNK;
     ctx.lineWidth = 7;
     ctx.beginPath();
     ctx.moveTo(bx, RH);
@@ -230,22 +254,22 @@ const RoomScene = (function () {
       ctx.beginPath(); ctx.ellipse(x, y, rx, ry, 0, 0, Math.PI * 2); ctx.fill();
     };
     if (season === 1) {
-      crown(bx - 18 + sway, RH - 252, 40, 30, 'rgba(46, 84, 58, 0.92)');
-      crown(bx + 16 + sway, RH - 246, 36, 28, 'rgba(52, 92, 62, 0.9)');
-      crown(bx - 2 + sway, RH - 232, 34, 24, 'rgba(40, 76, 52, 0.92)');
-      crown(bx - 4 + sway, RH - 266, 26, 20, 'rgba(58, 100, 66, 0.85)');
+      crown(bx - 18 + sway, RH - 252, 40, 30, MAT.TREE.summer[0]);
+      crown(bx + 16 + sway, RH - 246, 36, 28, MAT.TREE.summer[1]);
+      crown(bx - 2 + sway, RH - 232, 34, 24, MAT.TREE.summer[2]);
+      crown(bx - 4 + sway, RH - 266, 26, 20, MAT.TREE.summer[3]);
     } else if (season === 0) {
-      crown(bx - 20 + sway, RH - 250, 24, 18, 'rgba(88, 122, 76, 0.75)');
-      crown(bx + 14 + sway, RH - 244, 20, 16, 'rgba(96, 130, 82, 0.7)');
-      crown(bx - 4 + sway, RH - 258, 16, 13, 'rgba(104, 140, 88, 0.65)');
-      ctx.fillStyle = 'rgba(235, 180, 195, 0.85)';
+      crown(bx - 20 + sway, RH - 250, 24, 18, MAT.TREE.spring[0]);
+      crown(bx + 14 + sway, RH - 244, 20, 16, MAT.TREE.spring[1]);
+      crown(bx - 4 + sway, RH - 258, 16, 13, MAT.TREE.spring[2]);
+      ctx.fillStyle = MAT.TREE.flower;
       ctx.beginPath(); ctx.arc(bx - 24 + sway, RH - 258, 3, 0, Math.PI * 2); ctx.fill();
       ctx.beginPath(); ctx.arc(bx + 8 + sway, RH - 244, 2.6, 0, Math.PI * 2); ctx.fill();
       ctx.beginPath(); ctx.arc(bx - 6 + sway, RH - 266, 2.4, 0, Math.PI * 2); ctx.fill();
     } else if (season === 2) {
-      crown(bx - 20 + sway, RH - 250, 28, 20, 'rgba(150, 88, 40, 0.88)');
-      crown(bx + 16 + sway, RH - 244, 24, 18, 'rgba(170, 105, 45, 0.82)');
-      crown(bx - 2 + sway, RH - 260, 18, 14, 'rgba(190, 115, 50, 0.75)');
+      crown(bx - 20 + sway, RH - 250, 28, 20, MAT.TREE.autumn[0]);
+      crown(bx + 16 + sway, RH - 244, 24, 18, MAT.TREE.autumn[1]);
+      crown(bx - 2 + sway, RH - 260, 18, 14, MAT.TREE.autumn[2]);
     }
   }
 
@@ -253,7 +277,7 @@ const RoomScene = (function () {
   // 影只能落在有直射光的地方：全部限定在光斑区间 [x1, x2] 内
   function drawTreeShadow(x1, x2, t, season) {
     const sway = Math.sin(t * 0.9) * 6;
-    ctx.strokeStyle = 'rgba(5, 6, 10, 0.45)';
+    ctx.strokeStyle = MAT.SHADOW;
     ctx.lineWidth = 2.5;
     ctx.beginPath();
     ctx.moveTo(x2, RH - 2);
@@ -269,7 +293,7 @@ const RoomScene = (function () {
     ctx.quadraticCurveTo((x1 + x2) / 2, RH - 12, x1 + 40 + sway, RH - 8);
     ctx.stroke();
     if (season !== 3) {
-      ctx.fillStyle = 'rgba(5, 6, 10, 0.32)';
+      ctx.fillStyle = MAT.SHADOW_LEAF;
       for (let i = 0; i < 5; i++) {
         const ex = x1 + 16 + i * ((x2 - x1) / 5) + Math.sin(t * 0.9 + i * 1.3) * 4;
         ctx.beginPath();
@@ -289,13 +313,13 @@ const RoomScene = (function () {
     const dx = L * 0.52, dy = RH - 110;
     const lx = dx + 128, ly = dy - 30;
     const g = ctx.createRadialGradient(lx, ly, 0, lx, ly, 130);
-    g.addColorStop(0, 'rgba(255, 195, 110, ' + (0.30 * lamp).toFixed(3) + ')');
-    g.addColorStop(1, 'rgba(255, 195, 110, 0)');
+    g.addColorStop(0, lampColor('255, 195, 110', 0.30 * lamp));
+    g.addColorStop(1, lampColor('255, 195, 110', 0));
     ctx.fillStyle = g;
     ctx.fillRect(lx - 130, ly - 130, 260, 260);
     ctx.fillStyle = 'rgba(255, 205, 125, ' + (0.16 * lamp).toFixed(3) + ')';
     ctx.beginPath(); ctx.ellipse(dx + 75, dy + 4, 85, 10, 0, 0, Math.PI * 2); ctx.fill();
-    ctx.fillStyle = 'rgba(255, 212, 132, ' + (0.92 * lamp).toFixed(3) + ')';
+    ctx.fillStyle = lampColor('255, 212, 132', 0.92 * lamp);
     ctx.beginPath();
     ctx.moveTo(dx + 120, dy - 40); ctx.lineTo(dx + 136, dy - 40); ctx.lineTo(dx + 130, dy - 26);
     ctx.closePath(); ctx.fill();
@@ -307,7 +331,7 @@ const RoomScene = (function () {
     dt = Math.min(Math.max(dt || 0, 0), 0.1);
     if (seasonIdx === 3) { snowAccum = Math.min(1, snowAccum + dt * 0.04); }
     else { snowAccum = 0; }
-    ctx.fillStyle = '#0B0C10';
+    ctx.fillStyle = MAT.INK;
     ctx.fillRect(0, 0, W, H);
 
     // 视口变换
@@ -324,7 +348,7 @@ const RoomScene = (function () {
     const sun = SunModel.sunColor(state.hour, state.term);
 
     // ===== 房间轮廓 + 房外地面线 =====
-    ctx.strokeStyle = FAINT; ctx.lineWidth = 1;
+    ctx.strokeStyle = MAT.FAINT; ctx.lineWidth = 1;
     ctx.strokeRect(0, 0, L, RH);
     ctx.beginPath(); ctx.moveTo(-90, RH); ctx.lineTo(L + 110, RH); ctx.stroke();
 
@@ -342,14 +366,14 @@ const RoomScene = (function () {
     ctx.fillStyle = gl;
     ctx.fillRect(L, WIN_TOP - 14, 44, WIN_BOT - WIN_TOP + 28);
     // 窗框
-    ctx.strokeStyle = 'rgba(180, 175, 160, 0.6)'; ctx.lineWidth = 2;
+    ctx.strokeStyle = MAT.WINDOW_FRAME; ctx.lineWidth = 2;
     ctx.strokeRect(L - 6, WIN_TOP, 6, WIN_BOT - WIN_TOP);
     // 窗台
-    ctx.fillStyle = DARK;
+    ctx.fillStyle = MAT.DARK;
     ctx.fillRect(L - 14, WIN_BOT, 24, 5);
     // 冬季窗台积雪（随入冬时长渐厚）
     if (seasonIdx === 3 && snowAccum > 0.02) {
-      ctx.fillStyle = 'rgba(235,240,250,' + (0.8 * snowAccum).toFixed(3) + ')';
+      ctx.fillStyle = lampColor('235, 240, 250', 0.8 * snowAccum);
       ctx.fillRect(L - 14, WIN_BOT - 2.5, 24, 2.5);
     }
 
@@ -402,7 +426,7 @@ const RoomScene = (function () {
         // 窗棂暗带（横梃）：光束内水平暗线
         const mY = WIN_TOP + (WIN_BOT - WIN_TOP) * 0.5;
         const endX = pTop.x + 0.5 * (pBot.x - pTop.x);
-        ctx.strokeStyle = 'rgba(11, 12, 16, 0.5)'; ctx.lineWidth = 3;
+        ctx.strokeStyle = 'rgba(11, 12, 16, 0.5)'; ctx.lineWidth = 3; // 动态遮罩：窗棂暗带随光束强度叠加
         ctx.beginPath(); ctx.moveTo(L, mY); ctx.lineTo(endX, pTop.y + 0.5 * (pBot.y - pTop.y)); ctx.stroke();
 
         ctx.restore();
@@ -483,7 +507,7 @@ const RoomScene = (function () {
           p.x += Math.sin(state.t * 1.7 + p.ph) * 12 * dt;
           if (p.y >= RH || p.x < -12) { particles[i] = makePetal(); continue; }
           const lit = p.x > 60 && p.x < L - 40;
-          ctx.fillStyle = lit ? 'rgba(255, 216, 226, 0.92)' : 'rgba(255, 195, 208, 0.72)';
+          ctx.fillStyle = lit ? MAT.PETAL.lit : MAT.PETAL.dim;
           ctx.beginPath();
           ctx.ellipse(p.x, p.y, p.s, p.s * 0.62, Math.sin(state.t * 2 + p.ph), 0, Math.PI * 2);
           ctx.fill();
@@ -500,7 +524,7 @@ const RoomScene = (function () {
           p.x += p.vx * dt; p.y += p.vy * dt;
           p.x += Math.sin(state.t * 0.9 + p.ph) * 6 * dt;
           if (p.y >= RH + 4 || p.x < -16) { particles[i] = makeSnow(); continue; }
-          ctx.fillStyle = 'rgba(235, 240, 250, 0.85)';
+          ctx.fillStyle = MAT.SNOW;
           ctx.fillRect(p.x, p.y, p.s, p.s);
         }
       }
