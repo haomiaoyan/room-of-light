@@ -1,30 +1,125 @@
-// 光的房间 — main.js（装配：状态 + 事件 + rAF 独占循环）
+// 光的房间 — main.js（装配：节气轮盘 + 状态 + 事件 + rAF 独占循环）
 
 const state = {
   hour: 9.5,     // 当前时刻（6.0–20.0）
-  summer: true,  // 夏至 / 冬至
-  t: 0,          // 累计秒（尘埃动画时钟）
+  term: 6,       // 节气索引（0=春分 … 6=夏至 … 18=冬至），初始夏至
+  t: 0,          // 累计秒（氛围动画时钟）
 };
 
 const canvas = document.getElementById('stage');
 const slider = document.getElementById('time');
-const summerBtn = document.getElementById('summerBtn');
-const winterBtn = document.getElementById('winterBtn');
+const dialSvg = document.getElementById('dialSvg');
 const readout = document.getElementById('readout');
 
-// 读数格式化：夏至 · 09:30
+const NS = 'http://www.w3.org/2000/svg';
+let dialRing = null;
+let curTermEls = [];
+
+// 读数：节气名 · 09:30
 function fmtHour(h) {
   const hh = Math.floor(h), mm = Math.round((h - hh) * 60);
   return String(hh).padStart(2, '0') + ':' + String(mm).padStart(2, '0');
 }
 
 function updateReadout() {
-  readout.textContent = (state.summer ? '夏至' : '冬至') + ' · ' + fmtHour(state.hour);
+  readout.textContent = SunModel.termName(state.term) + ' · ' + fmtHour(state.hour);
 }
 
-function syncButtons() {
-  summerBtn.classList.toggle('active', state.summer);
-  winterBtn.classList.toggle('active', !state.summer);
+// ===== 节气轮盘构建（SVG 环形，指针固定顶部，盘旋转对齐） =====
+function buildDial() {
+  dialRing = document.createElementNS(NS, 'g');
+  dialRing.setAttribute('class', 'ring');
+
+  for (let i = 0; i < 24; i++) {
+    const a = i * 15;               // 元素角度：0 = 顶部，顺时针
+    const major = SunModel.isMajor(i);
+    const rad = a * Math.PI / 180;
+    const cx = 100, cy = 100;
+
+    // 刻度线
+    const r1 = major ? 82 : 87, r2 = 95;
+    const line = document.createElementNS(NS, 'line');
+    line.setAttribute('x1', (cx + r1 * Math.sin(rad)).toFixed(1));
+    line.setAttribute('y1', (cy - r1 * Math.cos(rad)).toFixed(1));
+    line.setAttribute('x2', (cx + r2 * Math.sin(rad)).toFixed(1));
+    line.setAttribute('y2', (cy - r2 * Math.cos(rad)).toFixed(1));
+    line.setAttribute('class', 'tick' + (major ? ' major' : ''));
+    dialRing.appendChild(line);
+
+    // 节气名（径向朝外）
+    const text = document.createElementNS(NS, 'text');
+    text.setAttribute('x', '100');
+    text.setAttribute('y', (cy - 68).toFixed(1));
+    text.setAttribute('transform', 'rotate(' + a + ' ' + cx + ' ' + cy + ')');
+    text.setAttribute('class', 'term' + (major ? ' major' : ''));
+    text.setAttribute('data-term', i);
+    text.textContent = SunModel.termName(i);
+    dialRing.appendChild(text);
+
+    // 命中扇区（透明，供点击）
+    const wedge = document.createElementNS(NS, 'path');
+    const a1 = (a - 7.5) * Math.PI / 180, a2 = (a + 7.5) * Math.PI / 180;
+    const inner = 50, outer = 97;
+    const p1x = cx + inner * Math.sin(a1), p1y = cy - inner * Math.cos(a1);
+    const p2x = cx + outer * Math.sin(a1), p2y = cy - outer * Math.cos(a1);
+    const p3x = cx + outer * Math.sin(a2), p3y = cy - outer * Math.cos(a2);
+    const p4x = cx + inner * Math.sin(a2), p4y = cy - inner * Math.cos(a2);
+    wedge.setAttribute('d',
+      'M' + p1x.toFixed(1) + ' ' + p1y.toFixed(1) +
+      ' L' + p2x.toFixed(1) + ' ' + p2y.toFixed(1) +
+      ' A' + outer + ' ' + outer + ' 0 0 1 ' + p3x.toFixed(1) + ' ' + p3y.toFixed(1) +
+      ' L' + p4x.toFixed(1) + ' ' + p4y.toFixed(1) +
+      ' A' + inner + ' ' + inner + ' 0 0 0 ' + p1x.toFixed(1) + ' ' + p1y.toFixed(1) + ' Z');
+    wedge.setAttribute('class', 'wedge');
+    wedge.setAttribute('data-term', i);
+    dialRing.appendChild(wedge);
+  }
+
+  dialSvg.appendChild(dialRing);
+
+  // 中心：当前节气名 + 季节（不随盘旋转）
+  const centerName = document.createElementNS(NS, 'text');
+  centerName.setAttribute('x', '100'); centerName.setAttribute('y', '94');
+  centerName.setAttribute('class', 'center-name');
+  centerName.setAttribute('id', 'dialName');
+  dialSvg.appendChild(centerName);
+
+  const centerSeason = document.createElementNS(NS, 'text');
+  centerSeason.setAttribute('x', '100'); centerSeason.setAttribute('y', '116');
+  centerSeason.setAttribute('class', 'center-season');
+  centerSeason.setAttribute('id', 'dialSeason');
+  dialSvg.appendChild(centerSeason);
+
+  // 外圈底环
+  const rim = document.createElementNS(NS, 'circle');
+  rim.setAttribute('cx', '100'); rim.setAttribute('cy', '100'); rim.setAttribute('r', '95');
+  rim.setAttribute('fill', 'none');
+  rim.setAttribute('stroke', 'rgba(90, 85, 70, 0.3)');
+  rim.setAttribute('stroke-width', '1');
+  dialSvg.insertBefore(rim, dialRing);
+
+  // 点击选择（事件委托：wedge / term 都带 data-term）
+  dialSvg.addEventListener('click', function (e) {
+    const t = e.target.getAttribute && e.target.getAttribute('data-term');
+    if (t !== null && t !== undefined) setTerm(parseInt(t, 10));
+  });
+}
+
+// ===== 节气切换 =====
+function setTerm(i) {
+  state.term = ((i % 24) + 24) % 24;
+  dialRing.style.transform = 'rotate(' + (-state.term * 15) + 'deg)';
+  // 高亮当前节气文字
+  for (const el of curTermEls) el.classList.remove('cur');
+  curTermEls = dialSvg.querySelectorAll('[data-term="' + state.term + '"]');
+  for (const el of curTermEls) el.classList.add('cur');
+  // 中心文字
+  const seasonNames = ['春', '夏', '秋', '冬'];
+  document.getElementById('dialName').textContent = SunModel.termName(state.term);
+  document.getElementById('dialSeason').textContent = seasonNames[SunModel.season(state.term)];
+  // 氛围粒子随季节切换
+  RoomScene.setSeason(SunModel.season(state.term));
+  updateReadout();
 }
 
 // ===== 事件 =====
@@ -33,23 +128,11 @@ slider.addEventListener('input', function () {
   updateReadout();
 });
 
-summerBtn.addEventListener('click', function () {
-  state.summer = true;
-  syncButtons();
-  updateReadout();
-});
-
-winterBtn.addEventListener('click', function () {
-  state.summer = false;
-  syncButtons();
-  updateReadout();
-});
-
 window.addEventListener('resize', function () {
   RoomScene.resize();
 });
 
-// 键盘：←/→ 微调时刻（0.25h），S 切季节
+// 键盘：←/→ 时刻微调 0.25h；[ ] 节气前后；S 跳下一个二分二至
 document.addEventListener('keydown', function (e) {
   if (e.code === 'ArrowLeft') {
     state.hour = Math.max(6, state.hour - 0.25);
@@ -59,28 +142,29 @@ document.addEventListener('keydown', function (e) {
     state.hour = Math.min(20, state.hour + 0.25);
     slider.value = state.hour;
     updateReadout();
+  } else if (e.code === 'BracketLeft') {
+    setTerm(state.term - 1);
+  } else if (e.code === 'BracketRight') {
+    setTerm(state.term + 1);
   } else if (e.code === 'KeyS') {
-    state.summer = !state.summer;
-    syncButtons();
-    updateReadout();
+    setTerm(SunModel.nextMajor(state.term));
   }
 });
 
 // ===== rAF 独占循环 =====
 let lastTime = performance.now();
-let fpsFrames = 0, fpsWindowStart = lastTime, fps = 0;
-let fpsSmoothed = 0;
+let fpsFrames = 0, fpsWindowStart = lastTime, fpsSmoothed = 0;
 
 function loop(now) {
   const dt = Math.min((now - lastTime) / 1000, 0.1);
   lastTime = now;
   state.t += dt;
 
-  RoomScene.draw(state);
+  RoomScene.draw(state, dt);
 
   fpsFrames++;
   if (now - fpsWindowStart >= 1000) {
-    fps = fpsFrames;
+    const fps = fpsFrames;
     fpsSmoothed = fpsSmoothed ? Math.round(fpsSmoothed * 0.6 + fps * 0.4) : fps;
     fpsFrames = 0;
     fpsWindowStart = now;
@@ -91,8 +175,8 @@ function loop(now) {
 
 // ===== 点火 =====
 RoomScene.init(canvas);
-updateReadout();
-syncButtons();
+buildDial();
+setTerm(6); // 初始夏至
 requestAnimationFrame(loop);
 
 // FPS 自检：60 秒后在控制台输出（验收 A 用，前台运行有效）

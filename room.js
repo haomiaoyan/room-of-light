@@ -18,10 +18,69 @@ const RoomScene = (function () {
 
   let cvs = null, ctx = null, W = 0, H = 0, dpr = 1, scale = 1, ox = 0, oy = 0;
 
-  // 尘埃颗粒（光束内漂浮）：参数化 [0,1] × 偏移
+  // 尘埃颗粒（光束内漂浮）：参数化 [0,1] × 偏移；夏季全量 64，其余 42
   const DUST = [];
-  for (let i = 0; i < 42; i++) {
+  for (let i = 0; i < 64; i++) {
     DUST.push({ u: Math.random(), v: Math.random(), s: 1 + Math.random() * 1.6, ph: Math.random() * Math.PI * 2 });
+  }
+
+  // ===== 季节氛围粒子（春花瓣 / 秋落叶 / 冬雪；夏为云影，无粒子） =====
+  let particles = [];       // 活动粒子
+  let ledgeLeaves = [];     // 停在窗台的落叶（最多 3 片）
+  let seasonIdx = -1;
+  let snowAccum = 0;        // 冬季窗台积雪累积 [0,1]
+
+  function makePetal() {
+    return {
+      kind: 'petal',
+      x: L + 10 + Math.random() * 70,
+      y: WIN_TOP + Math.random() * (WIN_BOT - WIN_TOP),
+      vx: -(14 + Math.random() * 20),
+      vy: 9 + Math.random() * 12,
+      ph: Math.random() * Math.PI * 2,
+      s: 2 + Math.random() * 1.6,
+    };
+  }
+  function makeLeaf() {
+    return {
+      kind: 'leaf',
+      x: L + 8 + Math.random() * 80,
+      y: WIN_TOP - 30 + Math.random() * 170,
+      vx: -(4 + Math.random() * 10),
+      vy: 16 + Math.random() * 16,
+      rot: Math.random() * Math.PI * 2,
+      vr: (Math.random() - 0.5) * 2.4,
+      s: 3 + Math.random() * 2.5,
+      col: Math.random() < 0.5 ? 'rgba(200,110,55,0.9)' : 'rgba(205,150,60,0.9)',
+    };
+  }
+  function makeSnow() {
+    return {
+      kind: 'snow',
+      x: L + 4 + Math.random() * 92,
+      y: WIN_TOP - 60 + Math.random() * 320,
+      vx: -(5 + Math.random() * 8),
+      vy: 22 + Math.random() * 16,
+      ph: Math.random() * Math.PI * 2,
+      s: 1 + Math.random() * 1.2,
+    };
+  }
+
+  function setSeason(s) {
+    if (s === seasonIdx) return;
+    seasonIdx = s;
+    particles = [];
+    ledgeLeaves = [];
+    if (s === 0) { for (let k = 0; k < 26; k++) particles.push(makePetal()); }
+    else if (s === 2) { for (let k = 0; k < 14; k++) particles.push(makeLeaf()); }
+    else if (s === 3) { for (let k = 0; k < 58; k++) particles.push(makeSnow()); }
+  }
+
+  function drawLeafShape(x, y, rot, s, col) {
+    ctx.save(); ctx.translate(x, y); ctx.rotate(rot);
+    ctx.fillStyle = col;
+    ctx.beginPath(); ctx.ellipse(0, 0, s, s * 0.45, 0, 0, Math.PI * 2); ctx.fill();
+    ctx.restore();
   }
 
   function init(canvas) {
@@ -139,8 +198,11 @@ const RoomScene = (function () {
   }
 
   // 主渲染。state = { hour, summer, t（累计秒，尘埃动画用） }
-  function draw(state) {
+  function draw(state, dt) {
     if (!ctx) return;
+    dt = Math.min(Math.max(dt || 0, 0), 0.1);
+    if (seasonIdx === 3) { snowAccum = Math.min(1, snowAccum + dt * 0.04); }
+    else { snowAccum = 0; }
     ctx.fillStyle = '#0B0C10';
     ctx.fillRect(0, 0, W, H);
 
@@ -177,6 +239,11 @@ const RoomScene = (function () {
     // 窗台
     ctx.fillStyle = DARK;
     ctx.fillRect(L - 14, WIN_BOT, 24, 5);
+    // 冬季窗台积雪（随入冬时长渐厚）
+    if (seasonIdx === 3 && snowAccum > 0.02) {
+      ctx.fillStyle = 'rgba(235,240,250,' + (0.8 * snowAccum).toFixed(3) + ')';
+      ctx.fillRect(L - 14, WIN_BOT - 2.5, 24, 2.5);
+    }
 
     // ===== 家具（暗部） =====
     furniture();
@@ -248,6 +315,17 @@ const RoomScene = (function () {
             ctx.fillStyle = 'rgba(11, 12, 16, 0.45)';
             ctx.fillRect(midX - 2.5, RH - 44, 5, 44);          // 竖梃
             ctx.fillRect(x1, RH - 24, x2 - x1, 3);               // 横梃（地板视角）
+            // 夏：云影缓缓掠过光斑（明暗呼吸）
+            if (seasonIdx === 1) {
+              const wS = x2 - x1;
+              const cxx = x1 + ((state.t * 30) % (wS + 160)) - 80;
+              const sh = ctx.createLinearGradient(cxx - 60, 0, cxx + 60, 0);
+              sh.addColorStop(0, 'rgba(11,12,16,0)');
+              sh.addColorStop(0.5, 'rgba(11,12,16,0.30)');
+              sh.addColorStop(1, 'rgba(11,12,16,0)');
+              ctx.fillStyle = sh;
+              ctx.fillRect(x1, RH - 44, wS, 44);
+            }
           }
         }
 
@@ -270,7 +348,8 @@ const RoomScene = (function () {
 
         // 5) 尘埃颗粒（光束内漂浮，随时间微动；双线性插值：u 沿光束，v 顶光线→底光线）
         ctx.fillStyle = 'rgba(' + sunStr + ',0.55)';
-        for (let i = 0; i < DUST.length; i++) {
+        const dustN = seasonIdx === 1 ? DUST.length : 42;
+        for (let i = 0; i < dustN; i++) {
           const d = DUST[i];
           const u = (d.u + Math.sin(state.t * 0.3 + d.ph) * 0.05 + 1) % 1;
           const v = (d.v + Math.sin(state.t * 0.17 + d.ph * 2) * 0.04 + 1) % 1;
@@ -285,11 +364,47 @@ const RoomScene = (function () {
       }
     }
 
+    // ===== 季节氛围粒子（前景层：春花瓣 / 秋落叶 / 冬雪） =====
+    if (seasonIdx === 0 || seasonIdx === 2 || seasonIdx === 3) {
+      for (let i = particles.length - 1; i >= 0; i--) {
+        const p = particles[i];
+        if (p.kind === 'petal') {
+          p.x += p.vx * dt; p.y += p.vy * dt;
+          p.x += Math.sin(state.t * 1.7 + p.ph) * 12 * dt;
+          if (p.y >= RH || p.x < -12) { particles[i] = makePetal(); continue; }
+          const lit = p.x > 60 && p.x < L - 40;
+          ctx.fillStyle = lit ? 'rgba(255, 216, 226, 0.92)' : 'rgba(255, 195, 208, 0.72)';
+          ctx.beginPath();
+          ctx.ellipse(p.x, p.y, p.s, p.s * 0.62, Math.sin(state.t * 2 + p.ph), 0, Math.PI * 2);
+          ctx.fill();
+        } else if (p.kind === 'leaf') {
+          p.x += p.vx * dt; p.y += p.vy * dt; p.rot += p.vr * dt;
+          if (p.x >= L - 14 && p.x <= L + 12 && p.y >= WIN_BOT - 3 && ledgeLeaves.length < 3) {
+            ledgeLeaves.push({ x: p.x, y: WIN_BOT - 3, rot: p.rot, s: p.s, col: p.col });
+            particles.splice(i, 1);
+            continue;
+          }
+          if (p.y >= RH + 6 || p.x < -14) { particles[i] = makeLeaf(); continue; }
+          drawLeafShape(p.x, p.y, p.rot, p.s, p.col);
+        } else {
+          p.x += p.vx * dt; p.y += p.vy * dt;
+          p.x += Math.sin(state.t * 0.9 + p.ph) * 6 * dt;
+          if (p.y >= RH + 4 || p.x < -16) { particles[i] = makeSnow(); continue; }
+          ctx.fillStyle = 'rgba(235, 240, 250, 0.85)';
+          ctx.fillRect(p.x, p.y, p.s, p.s);
+        }
+      }
+      for (let k = 0; k < ledgeLeaves.length; k++) {
+        const lf = ledgeLeaves[k];
+        drawLeafShape(lf.x, lf.y, lf.rot, lf.s, lf.col);
+      }
+    }
+
     ctx.restore();
 
     // ===== 视口外：时刻细标（右下小字由 main.js 更新 readout，此处不画文字） =====
     return { alt: alt };
   }
 
-  return { init: init, resize: resize, draw: draw };
+  return { init: init, resize: resize, draw: draw, setSeason: setSeason };
 })();
