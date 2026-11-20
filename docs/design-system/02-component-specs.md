@@ -60,12 +60,23 @@
 | 项 | 规格 |
 |---|---|
 | DOM | `canvas#stage{position:fixed; inset:0; width:100%; height:100%}` |
-| 缩放 | `scale=min(W/(640+200), H/(360+160))`，居中后左移 `min(64px,4vw·W)` |
+| 缩放 | `scale=min(W/(640+200), H/(360+160))`，居中后左移：宽屏 64px / 窄屏 `max(96, W·0.07)`（v1.3 为右侧轮盘让道） |
 | 层序 | 底色→房间→树→家具→夜灯→窗洞→光束→光斑→树影→反弹→尘埃→季节粒子 |
+| 光斑 | v1.3 柔边四层：外晕（两侧溢出 16px）→主体纵向渐晕→软窗棂影（横竖梃均渐变，非硬矩形）→核心亮线 |
 | 家具 | 7 件：书架/挂画/地毯/书桌/台灯/椅子/盆栽 |
 | 树 | 春嫩芽粉花／夏浓绿／秋橙黄／冬秃枝，随风摆 `sin(t·0.9)·3` |
 | 夜灯 | 日落后 0.5h 渐亮，光晕+桌面光池+灯罩点亮 |
 | 验收 | 冬至 9:30 长光斑打上西墙+秃枝+飘雪；冬至 18:15 台灯亮 |
+
+## C7 · 展墙启动门（Vestibule，v1.3 新增）
+
+| 项 | 规格 |
+|---|---|
+| DOM | `div#vestibule{position:fixed;inset:0;z-index:高}` 覆盖房间；内含 kicker+`h1`+金线+`#vestPoem`+`#enterRoom` |
+| 内容 | kicker「一间朝东的房间 · 二十四节气 · 一天的光」；宋体铭牌；诗句取 `POEMS[state.term]`（与当前节气同步）；方形金按钮「推门入室」 |
+| 入场 | 点击推门 → `#vestibule.gone`（淡出）+ `body.scene-enter`（房间/纬度仪/面板/轮盘错峰浮现，1.6s 后移除类） |
+| 无障碍 | 展墙期 `#panel/#dial/#subsolar` 设 `inert=true`，推门后解除；`prefers-reduced-motion` 下无入场动画 |
+| 验收 | file:// 首屏只见展墙、`roomUIBlocked=true`；推门后 `vestibuleGone=true`、`roomUIUnblocked=true`、控制台零错误 |
 
 ## 通用状态规范
 
