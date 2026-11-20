@@ -39,6 +39,8 @@ const RoomScene = (function () {
   };
   // 动态 alpha 色（随夜灯/积雪强度变化）：留函数，不进 MAT
   const lampColor = (rgb, a) => 'rgba(' + rgb + ',' + a.toFixed(3) + ')';
+  // 静态位置的暗色叠加（窗棂暗带、云影遮罩）——同一底色不同透明度
+  const shade = (a) => 'rgba(11, 12, 16, ' + a + ')';
 
   let cvs = null, ctx = null, W = 0, H = 0, dpr = 1, scale = 1, ox = 0, oy = 0;
 
@@ -317,7 +319,7 @@ const RoomScene = (function () {
     g.addColorStop(1, lampColor('255, 195, 110', 0));
     ctx.fillStyle = g;
     ctx.fillRect(lx - 130, ly - 130, 260, 260);
-    ctx.fillStyle = 'rgba(255, 205, 125, ' + (0.16 * lamp).toFixed(3) + ')';
+    ctx.fillStyle = lampColor('255, 205, 125', 0.16 * lamp);
     ctx.beginPath(); ctx.ellipse(dx + 75, dy + 4, 85, 10, 0, 0, Math.PI * 2); ctx.fill();
     ctx.fillStyle = lampColor('255, 212, 132', 0.92 * lamp);
     ctx.beginPath();
@@ -426,7 +428,7 @@ const RoomScene = (function () {
         // 窗棂暗带（横梃）：光束内水平暗线
         const mY = WIN_TOP + (WIN_BOT - WIN_TOP) * 0.5;
         const endX = pTop.x + 0.5 * (pBot.x - pTop.x);
-        ctx.strokeStyle = 'rgba(11, 12, 16, 0.5)'; ctx.lineWidth = 3; // 动态遮罩：窗棂暗带随光束强度叠加
+        ctx.strokeStyle = shade(0.5); ctx.lineWidth = 3; // 窗棂暗带
         ctx.beginPath(); ctx.moveTo(L, mY); ctx.lineTo(endX, pTop.y + 0.5 * (pBot.y - pTop.y)); ctx.stroke();
 
         ctx.restore();
@@ -444,7 +446,7 @@ const RoomScene = (function () {
             ctx.fillRect(x1, RH - 2, x2 - x1, 2);
             // 窗棂投影（竖梃 + 横梃）：光斑呈分割状
             const midX = (x1 + x2) / 2;
-            ctx.fillStyle = 'rgba(11, 12, 16, 0.45)';
+            ctx.fillStyle = shade(0.45);
             ctx.fillRect(midX - 2.5, RH - 44, 5, 44);          // 竖梃
             ctx.fillRect(x1, RH - 24, x2 - x1, 3);               // 横梃（地板视角）
             // 夏：云影缓缓掠过光斑（明暗呼吸）
@@ -452,9 +454,9 @@ const RoomScene = (function () {
               const wS = x2 - x1;
               const cxx = x1 + ((state.t * 30) % (wS + 160)) - 80;
               const sh = ctx.createLinearGradient(cxx - 60, 0, cxx + 60, 0);
-              sh.addColorStop(0, 'rgba(11,12,16,0)');
-              sh.addColorStop(0.5, 'rgba(11,12,16,0.30)');
-              sh.addColorStop(1, 'rgba(11,12,16,0)');
+              sh.addColorStop(0, shade(0));
+              sh.addColorStop(0.5, shade(0.30));
+              sh.addColorStop(1, shade(0));
               ctx.fillStyle = sh;
               ctx.fillRect(x1, RH - 44, wS, 44);
             }
