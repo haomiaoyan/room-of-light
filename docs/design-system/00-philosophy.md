@@ -211,11 +211,11 @@
 | 次级文字 | `--ink-dim #6A6558` on `#0B0C10` ≈ 3.5:1 ⚠️ 仅适合 ≥18px 或辅助文本；低于 18px 的读数用 `#8A8578`（≈5.2:1） |
 | 金色强调 | `#D4A548` on `#0B0C10` ≈ 8.2:1 ✅ |
 | 焦点可见 | 按钮 `:focus-visible` 2px outline + 2px offset（`style.css:88`） |
-| 键盘可达 | 滑块（原生）、`←/→` 时刻、`[/]` 节气、`S` 跳主节气（`main.js`） |
-| 语义 | h1 唯一；label 关联 range；aria 仅用于图标（本项目无纯图标按钮） |
-| reduced-motion | **一期未实现**——后续迭代需为轮盘旋转/诗句淡入加 `@media (prefers-reduced-motion: reduce)` 兜底 |
+| 键盘可达 | 滑块（原生）、`←/→` 时刻、`[/]` 节气、`S` 跳主节气（`main.js`）；24 个轮盘扇区均 `tabindex=0` + `role=button` + `aria-label`，Enter/Space 可激活 |
+| 语义 | h1 唯一；label 关联 range；SVG 扇区有角色与可读名称 |
+| reduced-motion | ✅ 已实现：`@media (prefers-reduced-motion: reduce)` 关闭轮盘旋转、直射点滑动、诗句淡入（`style.css`） |
 
-> 已知缺口：轮盘扇区是 SVG `<path>`，当前仅有 `cursor:pointer`，无 `role`/`tabindex`——键盘无法逐项聚焦 24 节气（但 `[`/`]`/`S` 提供等价能力）。二期如需完整 AA，给 wedge 加 `tabindex="0"` + `role="button"` + `aria-label`。
+> 历史缺口（已于 v1.2 修复）：此前次级文字对比度 3.5:1、轮盘扇区无键盘焦点、无 reduced-motion 兜底——三项均已补齐。
 
 ---
 
