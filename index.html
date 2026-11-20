@@ -18,7 +18,7 @@
 <div id="subsolar">
   <svg viewBox="0 0 160 96">
     <text x="8" y="14" class="ss-title">太阳直射点</text>
-    <circle cx="56" cy="52" r="34" fill="rgba(28,38,60,0.9)" stroke="rgba(120,140,180,0.45)" stroke-width="1"/>
+    <circle class="earth" cx="56" cy="52" r="34" />
     <line x1="24" y1="38.5" x2="88" y2="38.5" class="lat major"/>
     <line x1="21" y1="52" x2="91" y2="52" class="lat"/>
     <line x1="24" y1="65.5" x2="88" y2="65.5" class="lat major"/>
@@ -26,7 +26,7 @@
     <text x="92" y="55" class="ss-lab">0</text>
     <text x="92" y="69" class="ss-lab">23.4S</text>
     <line id="ssRay" x1="150" y1="52" x2="94" y2="52" class="ss-ray"/>
-    <g id="ssMarker"><circle r="8.5" fill="rgba(212,165,72,0.3)"/><circle r="4" fill="#D4A548"/></g>
+    <g id="ssMarker"><circle class="halo" r="8.5" /><circle class="core" r="4" /></g>
     <text x="8" y="88" id="ssTerm" class="ss-term"></text>
   </svg>
 </div>

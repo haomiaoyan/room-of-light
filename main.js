@@ -3,7 +3,7 @@ var dbgEl = null;
 function debugLog(msg) {
   if (!dbgEl) {
     dbgEl = document.createElement('pre');
-    dbgEl.style.cssText = 'position:fixed;top:8px;left:8px;z-index:99;color:#a8e8c8;background:#0a1a12;padding:10px 14px;font-size:13px;max-width:70vw;white-space:pre-wrap;border:1px solid #1e4a30';
+    dbgEl.id = 'runtime-error';
     document.body.appendChild(dbgEl);
   }
   dbgEl.textContent = msg + '\n' + dbgEl.textContent.split('\n').slice(0, 5).join('\n');
@@ -125,9 +125,7 @@ function buildDial() {
   // 外圈底环
   const rim = document.createElementNS(NS, 'circle');
   rim.setAttribute('cx', '100'); rim.setAttribute('cy', '100'); rim.setAttribute('r', '95');
-  rim.setAttribute('fill', 'none');
-  rim.setAttribute('stroke', 'rgba(90, 85, 70, 0.3)');
-  rim.setAttribute('stroke-width', '1');
+  rim.setAttribute('class', 'dial-rim');
   dialSvg.insertBefore(rim, dialRing);
 
   // 点击选择（事件委托：wedge / term 都带 data-term）
