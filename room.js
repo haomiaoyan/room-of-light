@@ -58,20 +58,35 @@ const RoomScene = (function () {
     ctx.strokeStyle = EDGE;
     ctx.lineWidth = 1;
 
-    // 1 书架（西墙）
+    // 1 书架（西墙）+ 书脊
     ctx.fillRect(26, RH - 220, 90, 220);
     ctx.strokeRect(26, RH - 220, 90, 220);
-    for (let i = 1; i < 5; i++) {
+    const BOOKS = ['rgba(140,80,70,0.9)', 'rgba(80,95,130,0.9)', 'rgba(160,130,75,0.9)', 'rgba(95,110,85,0.9)', 'rgba(130,90,110,0.9)'];
+    for (let i = 0; i < 4; i++) {
       ctx.beginPath(); ctx.moveTo(26, RH - 220 + i * 44); ctx.lineTo(116, RH - 220 + i * 44); ctx.stroke();
+      const n = 4 + (i % 2);
+      for (let j = 0; j < n; j++) {
+        ctx.fillStyle = BOOKS[(i * 5 + j) % 5];
+        ctx.fillRect(32 + j * 19, RH - 220 + i * 44 + 8, 13, 32);
+      }
+      ctx.fillStyle = DARK;
     }
 
-    // 2 挂画（左墙上部）
+    // 2 挂画（左墙上部）+ 山月内容
     ctx.fillRect(150, 60, 84, 60);
     ctx.strokeRect(150, 60, 84, 60);
+    ctx.strokeStyle = 'rgba(150, 145, 135, 0.6)';
+    ctx.beginPath();
+    ctx.moveTo(158, 106); ctx.lineTo(180, 82); ctx.lineTo(196, 98); ctx.lineTo(214, 76); ctx.lineTo(226, 76);
+    ctx.stroke();
+    ctx.beginPath(); ctx.arc(216, 74, 5, 0, Math.PI * 2); ctx.stroke();
+    ctx.strokeStyle = EDGE;
 
-    // 3 地毯（书桌下，暗色椭圆）
-    ctx.fillStyle = 'rgba(30, 26, 22, 0.9)';
+    // 3 地毯（书桌下）+ 淡描边
+    ctx.fillStyle = 'rgba(30, 26, 22, 0.85)';
     ctx.beginPath(); ctx.ellipse(L * 0.52 + 20, RH - 6, 150, 9, 0, 0, Math.PI * 2); ctx.fill();
+    ctx.strokeStyle = 'rgba(110, 100, 85, 0.4)';
+    ctx.stroke();
 
     // 4 书桌
     const dx = L * 0.52, dy = RH - 110;
@@ -101,12 +116,23 @@ const RoomScene = (function () {
     ctx.fillRect(dx - 26, RH - 64, 5, 64);
     ctx.strokeRect(dx - 64, RH - 70, 42, 6);
 
-    // 7 盆栽（窗下）
+    // 7 盆栽（窗下）+ 叶片
     ctx.beginPath();
     ctx.moveTo(L - 120, RH); ctx.lineTo(L - 114, RH - 34); ctx.lineTo(L - 86, RH - 34); ctx.lineTo(L - 80, RH);
     ctx.closePath(); ctx.fill();
-    ctx.strokeStyle = 'rgba(100, 130, 90, 0.6)';
-    ctx.beginPath(); ctx.ellipse(L - 100, RH - 62, 24, 28, 0, 0, Math.PI * 2); ctx.stroke();
+    ctx.strokeStyle = 'rgba(100, 130, 90, 0.7)';
+    ctx.lineWidth = 1.5;
+    // 主干
+    ctx.beginPath(); ctx.moveTo(L - 100, RH - 34); ctx.lineTo(L - 100, RH - 76); ctx.stroke();
+    // 叶片（三片弧线）
+    ctx.beginPath(); ctx.moveTo(L - 100, RH - 66);
+    ctx.quadraticCurveTo(L - 128, RH - 74, L - 122, RH - 96); ctx.quadraticCurveTo(L - 112, RH - 88, L - 100, RH - 66);
+    ctx.moveTo(L - 100, RH - 56);
+    ctx.quadraticCurveTo(L - 74, RH - 66, L - 68, RH - 90); ctx.quadraticCurveTo(L - 86, RH - 80, L - 100, RH - 56);
+    ctx.stroke();
+    // 顶部叶冠
+    ctx.beginPath(); ctx.ellipse(L - 100, RH - 84, 12, 14, 0, 0, Math.PI * 2); ctx.stroke();
+    ctx.strokeStyle = EDGE; ctx.lineWidth = 1;
   }
 
   // 主渲染。state = { hour, summer, t（累计秒，尘埃动画用） }
@@ -135,13 +161,13 @@ const RoomScene = (function () {
     // ===== 窗洞：透出天空色 =====
     const skyStr = 'rgb(' + sky[0] + ',' + sky[1] + ',' + sky[2] + ')';
     ctx.fillStyle = skyStr;
-    ctx.fillRect(L - 4, WIN_TOP, 4, WIN_BOT - WIN_TOP);
+    ctx.fillRect(L - 6, WIN_TOP, 6, WIN_BOT - WIN_TOP);
     // 窗外天空微光（贴窗外侧一点辉光）
-    const gl = ctx.createLinearGradient(L, WIN_TOP, L + 60, WIN_TOP);
-    gl.addColorStop(0, 'rgba(' + sky[0] + ',' + sky[1] + ',' + sky[2] + ',0.35)');
+    const gl = ctx.createLinearGradient(L, WIN_TOP, L + 70, WIN_TOP);
+    gl.addColorStop(0, 'rgba(' + sky[0] + ',' + sky[1] + ',' + sky[2] + ',0.5)');
     gl.addColorStop(1, 'rgba(' + sky[0] + ',' + sky[1] + ',' + sky[2] + ',0)');
     ctx.fillStyle = gl;
-    ctx.fillRect(L, WIN_TOP - 20, 60, WIN_BOT - WIN_TOP + 40);
+    ctx.fillRect(L, WIN_TOP - 24, 70, WIN_BOT - WIN_TOP + 48);
     // 窗框
     ctx.strokeStyle = 'rgba(180, 175, 160, 0.6)'; ctx.lineWidth = 2;
     ctx.strokeRect(L - 6, WIN_TOP, 6, WIN_BOT - WIN_TOP);
@@ -214,10 +240,11 @@ const RoomScene = (function () {
             ctx.fillRect(x1, RH - 44, x2 - x1, 44);
             ctx.fillStyle = 'rgba(' + sunStr + ',0.85)';
             ctx.fillRect(x1, RH - 2, x2 - x1, 2);
-            // 竖梃投影暗线（光斑中部）
+            // 窗棂投影（竖梃 + 横梃）：光斑呈分割状
             const midX = (x1 + x2) / 2;
-            ctx.fillStyle = 'rgba(11, 12, 16, 0.4)';
-            ctx.fillRect(midX - 1.5, RH - 44, 3, 44);
+            ctx.fillStyle = 'rgba(11, 12, 16, 0.45)';
+            ctx.fillRect(midX - 2.5, RH - 44, 5, 44);          // 竖梃
+            ctx.fillRect(x1, RH - 24, x2 - x1, 3);               // 横梃（地板视角）
           }
         }
 

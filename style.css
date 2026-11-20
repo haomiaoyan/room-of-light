@@ -41,7 +41,7 @@ html, body {
 .meta p {
   font-size: 13px;
   margin-top: 10px;
-  color: var(--ink-dim);
+  color: #8A8578;
   letter-spacing: 0.15em;
   font-variant-numeric: tabular-nums;
 }
