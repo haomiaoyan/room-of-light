@@ -12,8 +12,8 @@ const RoomScene = (function () {
   // 窗棂：双扇窗，中间一根竖梃；横梃在窗中部 → 光斑呈"田"字分割
   const MULLION_Y = (WIN_TOP + WIN_BOT) / 2; // 横梃位置（光束内水平暗带）
 
-  const EDGE = 'rgba(190, 180, 160, 0.75)'; // 家具轮廓
-  const DARK = 'rgba(22, 24, 30, 0.95)';     // 家具暗面
+  const EDGE = 'rgba(205, 195, 175, 0.85)'; // 家具轮廓（提亮，暗部可读）
+  const DARK = 'rgba(32, 35, 44, 0.95)';     // 家具暗面（与背景拉开一档）
   const FAINT = 'rgba(120, 115, 105, 0.35)'; // 房间轮廓
 
   let cvs = null, ctx = null, W = 0, H = 0, dpr = 1, scale = 1, ox = 0, oy = 0;
@@ -214,9 +214,9 @@ const RoomScene = (function () {
     ctx.translate(ox, oy);
     ctx.scale(scale, scale);
 
-    const alt = SunModel.altitude(state.hour, state.summer);
-    const sky = SunModel.skyColor(state.hour);
-    const sun = SunModel.sunColor(state.hour);
+    const alt = SunModel.altitude(state.hour, state.term);
+    const sky = SunModel.skyColor(state.hour, state.term);
+    const sun = SunModel.sunColor(state.hour, state.term);
 
     // ===== 房间轮廓 + 房外地面线 =====
     ctx.strokeStyle = FAINT; ctx.lineWidth = 1;
@@ -274,8 +274,8 @@ const RoomScene = (function () {
         ctx.fillRect(0, 0, L, RH);
         // 光束渐变体（丁达尔主体）
         const beam = ctx.createLinearGradient(L, WIN_TOP, pTop.x, pTop.y);
-        beam.addColorStop(0, 'rgba(' + sunStr + ',0.30)');
-        beam.addColorStop(1, 'rgba(' + sunStr + ',0.03)');
+        beam.addColorStop(0, 'rgba(' + sunStr + ',0.38)');
+        beam.addColorStop(1, 'rgba(' + sunStr + ',0.04)');
         ctx.fillStyle = beam;
         ctx.fillRect(0, 0, L, RH);
 
@@ -305,7 +305,7 @@ const RoomScene = (function () {
           if (x2 > x1) {
             const spot = ctx.createLinearGradient(0, RH - 44, 0, RH);
             spot.addColorStop(0, 'rgba(' + sunStr + ',0)');
-            spot.addColorStop(1, 'rgba(' + sunStr + ',0.55)');
+            spot.addColorStop(1, 'rgba(' + sunStr + ',0.68)');
             ctx.fillStyle = spot;
             ctx.fillRect(x1, RH - 44, x2 - x1, 44);
             ctx.fillStyle = 'rgba(' + sunStr + ',0.85)';

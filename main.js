@@ -1,5 +1,13 @@
 // 光的房间 — main.js（装配：节气轮盘 + 状态 + 事件 + rAF 独占循环）
 
+// 错误捕获浮层（调试用：任何未捕获异常直接显示在页面上）
+window.addEventListener('error', function (ev) {
+  var el = document.createElement('pre');
+  el.style.cssText = 'position:fixed;top:8px;left:8px;z-index:99;color:#ff9aa8;background:#200a0a;padding:10px 14px;font-size:13px;max-width:70vw;white-space:pre-wrap;border:1px solid #662';
+  el.textContent = 'JS ERROR: ' + ev.message + '\n@ ' + (ev.filename || '') + ':' + ev.lineno;
+  document.body.appendChild(el);
+});
+
 const state = {
   hour: 9.5,     // 当前时刻（6.0–20.0）
   term: 6,       // 节气索引（0=春分 … 6=夏至 … 18=冬至），初始夏至
