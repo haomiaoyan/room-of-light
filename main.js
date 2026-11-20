@@ -64,7 +64,7 @@ function buildDial() {
     text.setAttribute('class', 'term' + (major ? ' major' : ''));
     text.setAttribute('data-term', i);
     text.setAttribute('x', '100');
-    text.setAttribute('y', major ? '36' : '40');
+    text.setAttribute('y', major ? '30' : '36');
     const chars = SunModel.termName(i).split('');
     for (let k = 0; k < chars.length; k++) {
       const ts = document.createElementNS(NS, 'tspan');
@@ -131,6 +131,18 @@ function buildDial() {
     if (now - wheelLock < 130) return;
     wheelLock = now;
     setTerm(state.term + (e.deltaY > 0 ? 1 : -1));
+  }, { passive: false });
+
+  // 滚轮微调时刻：在底部面板上滚动，向上=时间前进 0.25h，向下=后退（与键盘步长一致）
+  let timeWheelLock = 0;
+  document.getElementById('panel').addEventListener('wheel', function (e) {
+    e.preventDefault();
+    const now = Date.now();
+    if (now - timeWheelLock < 130) return;
+    timeWheelLock = now;
+    state.hour = Math.max(6, Math.min(20, state.hour + (e.deltaY < 0 ? 0.25 : -0.25)));
+    slider.value = state.hour;
+    updateReadout();
   }, { passive: false });
 }
 
