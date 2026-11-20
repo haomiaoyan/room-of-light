@@ -2,17 +2,44 @@
 * { margin: 0; padding: 0; box-sizing: border-box; }
 
 :root {
+  /* 基础四色 — 00-philosophy.md §1.1 */
   --bg: #0B0C10;
   --ink: #C8C3B8;
   --ink-dim: #6A6558;
   --gold: #D4A548;
+
+  /* 语义扩展 — 01-token-table.md */
+  --text-readout: #8A8578;
+  --text-poem: #9A9488;
+  --text-term-current: #FFE9B8;
+  --stroke-weak: #4A453C;
+  --label-cool: #6A7080;
+  --surface-panel: rgba(11, 12, 16, 0.92);
+  --rule-panel: rgba(90, 85, 70, 0.25);
+  --gold-hover: rgba(212, 165, 72, 0.12);
+  --gold-glow: rgba(212, 165, 72, 0.8);
+  --gold-ray: rgba(212, 165, 72, 0.5);
+  --lat: rgba(110, 130, 170, 0.45);
+  --lat-major: rgba(110, 130, 170, 0.7);
+
+  /* 字族两角色 */
+  --font-display: "Songti SC", "Source Han Serif SC", "SimSun", serif;
+  --font-ui: system-ui, "Microsoft YaHei", sans-serif;
+
+  /* 动效 */
+  --t-control: 0.15s;
+  --t-poem: 0.8s;
+  --t-dial: 0.55s;
+  --t-subsolar: 0.6s;
+  --ease: ease;
+  --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
 }
 
 html, body {
   height: 100%;
   background: var(--bg);
   overflow: hidden;
-  font-family: system-ui, "Microsoft YaHei", sans-serif;
+  font-family: var(--font-ui);
   color: var(--ink);
 }
 
@@ -33,7 +60,7 @@ html, body {
 }
 
 .meta h1 {
-  font-family: "Songti SC", "Source Han Serif SC", "SimSun", serif;
+  font-family: var(--font-display);
   font-size: 26px;
   font-weight: 300;
   letter-spacing: 0.3em;
@@ -42,7 +69,7 @@ html, body {
 .meta p {
   font-size: 13px;
   margin-top: 10px;
-  color: #8A8578;
+  color: var(--text-readout);
   letter-spacing: 0.15em;
   font-variant-numeric: tabular-nums;
 }
@@ -57,8 +84,8 @@ html, body {
   align-items: center;
   gap: 18px;
   padding: 16px clamp(20px, 4vw, 44px);
-  background: rgba(11, 12, 16, 0.92);
-  border-top: 1px solid rgba(90, 85, 70, 0.25);
+  background: var(--surface-panel);
+  border-top: 1px solid var(--rule-panel);
 }
 
 #panel label {
@@ -79,12 +106,12 @@ html, body {
   font-family: inherit;
   color: var(--ink);
   background: transparent;
-  border: 1px solid #4A453C;
+  border: 1px solid var(--stroke-weak);
   cursor: pointer;
-  transition: background 0.15s ease, color 0.15s ease;
+  transition: background var(--t-control) var(--ease), color var(--t-control) var(--ease);
 }
 
-#panel button:hover { background: rgba(212, 165, 72, 0.12); }
+#panel button:hover { background: var(--gold-hover); }
 #panel button.active { background: var(--gold); color: var(--bg); border-color: var(--gold); }
 #panel button:focus-visible { outline: 2px solid var(--ink); outline-offset: 2px; }
 
@@ -108,26 +135,27 @@ html, body {
 #dial svg { width: 100%; height: 100%; display: block; }
 
 #dial .ring {
-  transition: transform 0.55s cubic-bezier(0.22, 1, 0.36, 1);
+  transition: transform var(--t-dial) var(--ease-out);
   transform-origin: 100px 100px;
 }
 
-#dial .tick { stroke: #4A453C; stroke-width: 1.4; }
+#dial .tick { stroke: var(--stroke-weak); stroke-width: 1.4; }
 #dial .tick.major { stroke: var(--gold); stroke-width: 2.6; }
 
 #dial .term {
   font-size: 9px;
-  fill: #6A6558;
+  fill: var(--ink-dim);
   text-anchor: middle;
   dominant-baseline: central;
   cursor: pointer;
 }
 #dial .term.major { font-size: 13px; fill: var(--gold); font-weight: 500; }
-#dial .term.cur { fill: #FFE9B8; }
+#dial .term.cur { fill: var(--text-term-current); }
 
 #dial .wedge { fill: transparent; cursor: pointer; }
 
 #dial .center-name {
+  font-family: var(--font-display);
   font-size: 19px;
   fill: var(--ink);
   text-anchor: middle;
@@ -150,7 +178,7 @@ html, body {
   height: 10px;
   background: var(--gold);
   border-radius: 50%;
-  box-shadow: 0 0 6px rgba(212, 165, 72, 0.8);
+  box-shadow: 0 0 6px var(--gold-glow);
 }
 
 @media (max-width: 760px) {
@@ -164,10 +192,10 @@ html, body {
 #poem {
   margin-top: 14px;
   font-size: 14px;
-  color: #9A9488;
+  color: var(--text-poem);
   letter-spacing: 0.12em;
   opacity: 0;
-  transition: opacity 0.8s ease;
+  transition: opacity var(--t-poem) var(--ease);
 }
 #poem.show { opacity: 1; }
 
@@ -182,13 +210,22 @@ html, body {
 }
 #subsolar svg { width: 100%; display: block; }
 .ss-title { font-size: 11px; fill: var(--ink-dim); letter-spacing: 2px; }
-.lat { stroke: rgba(110, 130, 170, 0.45); stroke-width: 1; }
-.lat.major { stroke: rgba(110, 130, 170, 0.7); }
-#ssMarker { transition: transform 0.6s cubic-bezier(0.22, 1, 0.36, 1); }
-.ss-lab { font-size: 8px; fill: #6A7080; text-anchor: start; }
+.lat { stroke: var(--lat); stroke-width: 1; }
+.lat.major { stroke: var(--lat-major); }
+#ssMarker { transition: transform var(--t-subsolar) var(--ease-out); }
+.ss-lab { font-size: 8px; fill: var(--label-cool); text-anchor: start; }
 .ss-term { font-size: 11px; fill: var(--gold); letter-spacing: 1px; }
-.ss-ray { stroke: rgba(212, 165, 72, 0.5); stroke-width: 1.2; stroke-dasharray: 3 3; }
+.ss-ray { stroke: var(--gold-ray); stroke-width: 1.2; stroke-dasharray: 3 3; }
 
 @media (max-width: 900px) {
   #subsolar { display: none; }
+}
+
+/* ============ 动效兜底：尊重系统减少动态偏好 ============ */
+
+@media (prefers-reduced-motion: reduce) {
+  #dial .ring,
+  #ssMarker,
+  #poem { transition: none; }
+  html { scroll-behavior: auto; }
 }
