@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<title>光的房间 · 方向 C — 电影光影</title>
+<style>
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  body { background: #0B0C10; color: #d8d4cc; font-family: system-ui, "Microsoft YaHei", sans-serif; overflow: hidden; }
+  canvas { display: block; width: 100vw; height: 100vh; }
+  .ui { position: fixed; left: 40px; bottom: 32px; display: flex; align-items: center; gap: 20px; }
+  .ui label { font-size: 13px; color: #8a8578; letter-spacing: 0.1em; }
+  input[type=range] { width: 320px; accent-color: #d4a548; }
+  button { background: transparent; border: 1px solid #4a453c; color: #a39e92; padding: 6px 18px; font-family: inherit; font-size: 13px; cursor: pointer; }
+  button.active { background: #d4a548; color: #0B0C10; border-color: #d4a548; }
+  .meta { position: fixed; top: 36px; left: 40px; }
+  .meta h1 { font-size: 26px; font-weight: 300; letter-spacing: 0.3em; }
+  .meta p { font-size: 12px; margin-top: 8px; color: #6a6558; letter-spacing: 0.2em; }
+</style>
+</head>
+<body>
+<canvas id="c"></canvas>
+<div class="meta"><h1>光的房间</h1><p>方向 C · 电影光影 — 丁达尔，戏剧性</p></div>
+<div class="ui">
+  <label>时刻</label><input id="time" type="range" min="6" max="20" step="0.1" value="9.5">
+  <button id="summer" class="active">夏至</button><button id="winter">冬至</button>
+</div>
+<script>
+const cvs = document.getElementById('c'), ctx = cvs.getContext('2d');
+let W, H, dpr;
+function resize() { dpr = Math.min(window.devicePixelRatio||1, 2); W = cvs.clientWidth; H = cvs.clientHeight; cvs.width = W*dpr; cvs.height = H*dpr; ctx.setTransform(dpr,0,0,dpr,0,0); }
+window.addEventListener('resize', resize); resize();
+
+const state = { hour: 9.5, summer: true };
+document.getElementById('time').addEventListener('input', e => state.hour = parseFloat(e.target.value));
+document.getElementById('summer').addEventListener('click', () => { state.summer = true; sync(); });
+document.getElementById('winter').addEventListener('click', () => { state.summer = false; sync(); });
+function sync(){ document.getElementById('summer').classList.toggle('active', state.summer); document.getElementById('winter').classList.toggle('active', !state.summer); }
+
+function sunAlt() {
+  const t = (state.hour - 6) / 12;
+  return Math.sin(Math.max(0, Math.min(1, t)) * Math.PI) * (state.summer ? 73 : 26) * Math.PI / 180;
+}
+
+const room = { w: 640, h: 360, winTop: 90, winBot: 210 };
+
+function draw() {
+  ctx.fillStyle = '#0B0C10'; ctx.fillRect(0,0,W,H);
+  const alt = sunAlt();
+  const scale = Math.min(W/(room.w+160), H/(room.h+140));
+  const ox = (W - room.w*scale)/2, oy = (H - room.h*scale)/2 + 20;
+  ctx.save(); ctx.translate(ox, oy); ctx.scale(scale, scale);
+
+  const L = room.w, floor = room.h;
+
+  // 房间暗部轮廓
+  ctx.strokeStyle = 'rgba(120, 115, 105, 0.35)'; ctx.lineWidth = 1;
+  ctx.strokeRect(0, 0, L, floor);
+
+  // 东窗
+  ctx.strokeStyle = 'rgba(180, 175, 160, 0.6)'; ctx.lineWidth = 2;
+  ctx.strokeRect(L-6, room.winTop, 6, room.winBot-room.winTop);
+
+  const tanA = Math.tan(alt);
+  if (alt > 0.02 && state.hour <= 18) {
+    const xTop = L - (floor - room.winTop) / tanA;
+    const xBot = L - (floor - room.winBot) / tanA;
+    const x1 = Math.max(0, Math.min(L, xTop)), x2 = Math.max(0, Math.min(L, xBot));
+    if (x2 > x1) {
+      // ===== 丁达尔光束（光路可见）=====
+      const beam = ctx.createLinearGradient(L, room.winTop, x1, floor);
+      beam.addColorStop(0, 'rgba(230, 195, 120, 0.28)');
+      beam.addColorStop(1, 'rgba(230, 195, 120, 0.02)');
+      ctx.fillStyle = beam;
+      ctx.beginPath();
+      ctx.moveTo(L, room.winTop); ctx.lineTo(L, room.winBot);
+      ctx.lineTo(x2, floor); ctx.lineTo(x1, floor);
+      ctx.closePath(); ctx.fill();
+      // 光束内亮丝
+      for (let i=0;i<5;i++){
+        const t = i/4;
+        const sx = L, sy = room.winTop + t*(room.winBot-room.winTop);
+        const ex = x1 + t*(x2-x1);
+        const g2 = ctx.createLinearGradient(sx, sy, ex, floor);
+        g2.addColorStop(0, 'rgba(255, 230, 160, 0.22)');
+        g2.addColorStop(1, 'rgba(255, 230, 160, 0)');
+        ctx.strokeStyle = g2; ctx.lineWidth = 1.5;
+        ctx.beginPath(); ctx.moveTo(sx, sy); ctx.lineTo(ex, floor); ctx.stroke();
+      }
+      // ===== 地板光斑：亮金 =====
+      const spot = ctx.createLinearGradient(x1, floor-40, x1, floor);
+      spot.addColorStop(0, 'rgba(255, 215, 130, 0)');
+      spot.addColorStop(1, 'rgba(255, 215, 130, 0.55)');
+      ctx.fillStyle = spot;
+      ctx.fillRect(x1, floor-40, x2-x1, 40);
+      // 光斑核心亮线
+      ctx.fillStyle = 'rgba(255, 225, 150, 0.8)';
+      ctx.fillRect(x1, floor-2, x2-x1, 2);
+      // 环境反弹光：光斑上方暖色微光（暗部不死黑）
+      const bounce = ctx.createRadialGradient((x1+x2)/2, floor-10, 0, (x1+x2)/2, floor-10, 120);
+      bounce.addColorStop(0, 'rgba(240, 200, 130, 0.14)');
+      bounce.addColorStop(1, 'rgba(240, 200, 130, 0)');
+      ctx.fillStyle = bounce;
+      ctx.fillRect((x1+x2)/2-120, floor-130, 240, 130);
+      // 尘埃颗粒（光路中）
+      ctx.fillStyle = 'rgba(255, 235, 180, 0.5)';
+      for (let i=0;i<24;i++){
+        const t = (i*37%100)/100;
+        const px = L + (x1-L)*t + Math.sin(i*7)*20;
+        const py = room.winTop + (floor-room.winTop)*t + Math.cos(i*5)*14;
+        ctx.fillRect(px, py, 1.5, 1.5);
+      }
+    }
+  }
+
+  // ===== 家具：暗部剪影 + 受光边缘 =====
+  const edge = 'rgba(190, 180, 160, 0.75)';
+  const dark = 'rgba(22, 24, 30, 0.95)';
+  // 书架
+  ctx.fillStyle = dark; ctx.fillRect(26, floor-220, 90, 220);
+  ctx.strokeStyle = edge; ctx.lineWidth = 1; ctx.strokeRect(26, floor-220, 90, 220);
+  for (let i=1;i<5;i++){ ctx.beginPath(); ctx.moveTo(26, floor-220+i*44); ctx.lineTo(116, floor-220+i*44); ctx.stroke(); }
+  // 书桌
+  ctx.fillStyle = dark; ctx.fillRect(L*0.52, floor-110, 150, 8);
+  ctx.strokeStyle = edge; ctx.strokeRect(L*0.52, floor-110, 150, 8);
+  ctx.fillRect(L*0.52+10, floor-102, 8, 102); ctx.fillRect(L*0.52+132, floor-102, 8, 102);
+  // 椅子
+  ctx.fillRect(L*0.52-64, floor-70, 42, 6);
+  ctx.fillRect(L*0.52-64, floor-116, 6, 46);
+  ctx.fillRect(L*0.52-60, floor-64, 5, 64); ctx.fillRect(L*0.52-26, floor-64, 5, 64);
+  // 盆栽
+  ctx.beginPath(); ctx.moveTo(L-120, floor); ctx.lineTo(L-114, floor-34); ctx.lineTo(L-86, floor-34); ctx.lineTo(L-80, floor); ctx.closePath(); ctx.fill();
+  ctx.strokeStyle = 'rgba(100, 130, 90, 0.6)';
+  ctx.beginPath(); ctx.ellipse(L-100, floor-62, 24, 28, 0, 0, Math.PI*2); ctx.stroke();
+  // 挂画
+  ctx.fillStyle = dark; ctx.fillRect(150, 60, 84, 60);
+  ctx.strokeStyle = edge; ctx.strokeRect(150, 60, 84, 60);
+  // 台灯
+  ctx.strokeStyle = edge; ctx.lineWidth = 2;
+  ctx.beginPath(); ctx.moveTo(L*0.52+110, floor-110); ctx.lineTo(L*0.52+110, floor-150); ctx.lineTo(L*0.52+128, floor-150); ctx.stroke();
+
+  ctx.restore();
+
+  const hh = Math.floor(state.hour), mm = Math.round((state.hour-hh)*60);
+  ctx.fillStyle = '#6a6558'; ctx.font = '12px system-ui';
+  ctx.fillText((state.summer?'夏至':'冬至') + ' · ' + String(hh).padStart(2,'0') + ':' + String(mm).padStart(2,'0'), W-180, 48);
+}
+function loop(){ draw(); requestAnimationFrame(loop); }
+loop();
+</script>
+</body>
+</html>

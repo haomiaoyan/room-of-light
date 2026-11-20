@@ -1,0 +1,88 @@
+/* 光的房间 — style.css（正式版 · 电影光影方向） */
+* { margin: 0; padding: 0; box-sizing: border-box; }
+
+:root {
+  --bg: #0B0C10;
+  --ink: #C8C3B8;
+  --ink-dim: #6A6558;
+  --gold: #D4A548;
+}
+
+html, body {
+  height: 100%;
+  background: var(--bg);
+  overflow: hidden;
+  font-family: system-ui, "Microsoft YaHei", sans-serif;
+  color: var(--ink);
+}
+
+#stage {
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  display: block;
+}
+
+.meta {
+  position: fixed;
+  top: 36px;
+  left: 40px;
+  z-index: 5;
+  pointer-events: none;
+}
+
+.meta h1 {
+  font-size: 26px;
+  font-weight: 300;
+  letter-spacing: 0.3em;
+}
+
+.meta p {
+  font-size: 13px;
+  margin-top: 10px;
+  color: var(--ink-dim);
+  letter-spacing: 0.15em;
+  font-variant-numeric: tabular-nums;
+}
+
+#panel {
+  position: fixed;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  z-index: 5;
+  display: flex;
+  align-items: center;
+  gap: 18px;
+  padding: 16px clamp(20px, 4vw, 44px);
+  background: rgba(11, 12, 16, 0.92);
+  border-top: 1px solid rgba(90, 85, 70, 0.25);
+}
+
+#panel label {
+  font-size: 13px;
+  color: var(--ink-dim);
+  letter-spacing: 0.1em;
+}
+
+#time {
+  flex: 1;
+  max-width: 480px;
+  accent-color: var(--gold);
+}
+
+#panel button {
+  padding: 8px 22px;
+  font-size: 13px;
+  font-family: inherit;
+  color: var(--ink);
+  background: transparent;
+  border: 1px solid #4A453C;
+  cursor: pointer;
+  transition: background 0.15s ease, color 0.15s ease;
+}
+
+#panel button:hover { background: rgba(212, 165, 72, 0.12); }
+#panel button.active { background: var(--gold); color: var(--bg); border-color: var(--gold); }
+#panel button:focus-visible { outline: 2px solid var(--ink); outline-offset: 2px; }
