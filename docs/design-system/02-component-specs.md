@@ -72,8 +72,8 @@
 
 | 项 | 规格 |
 |---|---|
-| DOM | `div#vestibule{position:fixed;inset:0;z-index:高}` 覆盖房间；内含 kicker+`h1`+金线+`#vestPoem`+`#enterRoom` |
-| 内容 | kicker「一间朝东的房间 · 二十四节气 · 一天的光」；宋体铭牌；诗句取 `POEMS[state.term]`（与当前节气同步）；方形金按钮「推门入室」 |
+| DOM | `div#vestibule{position:fixed;inset:0;z-index:高}` 覆盖房间；`.vest-wrap`（max-width 1120）内为展签式 `.vest-plaque`：`h1`+`.vest-subtitle`+`.vest-thesis`+`.vest-teaser`（光束剪影+说明）+`#enterRoom` |
+| 内容 | **展签式左对齐排版**（与 direction-demo.html 首屏同源）：宋体大字「光的房间」；subtitle「一扇能看一整年的窗 · 拖动时间，转动节气」说清这是什么；金色 thesis「做成博物馆展签，而不是仪表盘。」带 3px 竖线；teaser 光束剪影 + 三行说明（含 `#vestPoem` 诗句，取 `POEMS[state.term]` 与当前节气同步）；方角金按钮「推门入室」。**居中封面式是 v1.3 曾被否决的做法，勿回退** |
 | 入场 | 点击推门 → `#vestibule.gone`（淡出）+ `body.scene-enter`（房间/纬度仪/面板/轮盘错峰浮现，1.6s 后移除类） |
 | 无障碍 | 展墙期 `#panel/#dial/#subsolar` 设 `inert=true`，推门后解除；`prefers-reduced-motion` 下无入场动画 |
 | 验收 | file:// 首屏只见展墙、`roomUIBlocked=true`；推门后 `vestibuleGone=true`、`roomUIUnblocked=true`、控制台零错误 |
