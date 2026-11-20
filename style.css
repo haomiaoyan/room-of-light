@@ -1,49 +1,82 @@
 /* 光的房间 — style.css（升级样张 · 电影光影方向） */
 * { margin: 0; padding: 0; box-sizing: border-box; }
 
-/* ============ 升级 1：展墙启动门 ============ */
+/* ============ 展墙启动门：展签式排版（与 direction-demo.html 首屏同源） ============ */
 
 #vestibule {
   position: fixed;
   inset: 0;
   z-index: 20;
   display: flex;
-  align-items: center;
-  justify-content: center;
-  background: #0B0C10;
+  align-items: center;               /* 左对齐展签，垂直居中于视口 */
+  background: var(--bg);
   transition: opacity 0.9s var(--ease), visibility 0.9s var(--ease);
 }
 #vestibule.gone { opacity: 0; visibility: hidden; pointer-events: none; }
 
-.vest-inner { text-align: center; padding: 0 24px; }
-.vest-kicker {
-  font-size: 12px;
-  letter-spacing: 0.28em;
-  color: var(--ink-dim);
-  margin-bottom: 32px;
+.vest-wrap {
+  width: 100%;
+  max-width: 1120px;
+  margin: 0 auto;
+  padding: 0 clamp(28px, 6vw, 80px);
 }
-.vest-inner h1 {
+.vest-plaque h1 {
   font-family: var(--font-display);
-  font-size: clamp(64px, 11vw, 148px);
+  font-size: clamp(58px, 9vw, 116px);
   font-weight: 400;
-  letter-spacing: 0.18em;
+  letter-spacing: 0.16em;
   line-height: 1.15;
   color: var(--ink);
 }
-.vest-rule {
-  width: 64px;
-  height: 1px;
-  background: var(--gold);
-  margin: 36px auto;
+.vest-subtitle {
+  margin-top: 20px;
+  font-size: clamp(14px, 1.6vw, 18px);
+  letter-spacing: 0.14em;
+  color: var(--ink);                 /* 首屏必须说清这是什么：用主墨色，非次墨 */
 }
-.vest-poem {
+.vest-thesis {
+  margin-top: 28px;
   font-family: var(--font-display);
-  font-size: clamp(18px, 2.6vw, 26px);
-  letter-spacing: 0.16em;
+  font-size: clamp(19px, 2.6vw, 28px);
+  letter-spacing: 0.1em;
   color: var(--gold);
-  margin-bottom: 48px;
 }
+.vest-thesis::before {
+  content: " ";
+  display: inline-block;
+  width: 3px;
+  height: 22px;
+  background: var(--gold);
+  vertical-align: middle;
+  margin-right: 16px;
+}
+/* 光束剪影 + 说明：填掉铭牌下方空场，预告真正的展品 */
+.vest-teaser {
+  margin-top: clamp(36px, 6vh, 64px);
+  display: flex;
+  align-items: flex-end;
+  gap: clamp(24px, 4vw, 48px);
+  padding: clamp(22px, 3vw, 32px) clamp(22px, 3vw, 36px);
+  background: #0F1118;
+}
+.vest-beam {
+  width: 44%;
+  height: clamp(72px, 11vh, 108px);
+  background: linear-gradient(200deg, rgba(212,165,72,0.32), rgba(212,165,72,0.02));
+  transform: skewX(-18deg);
+}
+.vest-beats {
+  flex: 1;
+  font-size: 13px;
+  letter-spacing: 0.12em;
+  color: var(--ink);
+  line-height: 2;
+  font-variant-numeric: tabular-nums;
+}
+.vest-beats b { color: var(--gold); font-weight: 400; }
+.vest-beats #vestPoem { color: var(--gold); }
 #enterRoom {
+  margin-top: clamp(28px, 5vh, 48px);
   padding: 14px 44px;
   font-size: 14px;
   letter-spacing: 0.3em;
