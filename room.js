@@ -226,13 +226,13 @@ const RoomScene = (function () {
     // ===== 窗洞：透出天空色 =====
     const skyStr = 'rgb(' + sky[0] + ',' + sky[1] + ',' + sky[2] + ')';
     ctx.fillStyle = skyStr;
-    ctx.fillRect(L - 6, WIN_TOP, 6, WIN_BOT - WIN_TOP);
-    // 窗外天空微光（贴窗外侧一点辉光）
-    const gl = ctx.createLinearGradient(L, WIN_TOP, L + 70, WIN_TOP);
-    gl.addColorStop(0, 'rgba(' + sky[0] + ',' + sky[1] + ',' + sky[2] + ',0.5)');
+    ctx.fillRect(L - 4, WIN_TOP, 4, WIN_BOT - WIN_TOP);
+    // 窗外天空微光（收敛：窄、淡，只是窗边一点余光）
+    const gl = ctx.createLinearGradient(L, WIN_TOP, L + 44, WIN_TOP);
+    gl.addColorStop(0, 'rgba(' + sky[0] + ',' + sky[1] + ',' + sky[2] + ',0.25)');
     gl.addColorStop(1, 'rgba(' + sky[0] + ',' + sky[1] + ',' + sky[2] + ',0)');
     ctx.fillStyle = gl;
-    ctx.fillRect(L, WIN_TOP - 24, 70, WIN_BOT - WIN_TOP + 48);
+    ctx.fillRect(L, WIN_TOP - 14, 44, WIN_BOT - WIN_TOP + 28);
     // 窗框
     ctx.strokeStyle = 'rgba(180, 175, 160, 0.6)'; ctx.lineWidth = 2;
     ctx.strokeRect(L - 6, WIN_TOP, 6, WIN_BOT - WIN_TOP);
