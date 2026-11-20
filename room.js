@@ -195,6 +195,109 @@ const RoomScene = (function () {
     // 顶部叶冠
     ctx.beginPath(); ctx.ellipse(L - 100, RH - 84, 12, 14, 0, 0, Math.PI * 2); ctx.stroke();
     ctx.strokeStyle = EDGE; ctx.lineWidth = 1;
+
+    // ===== 夜灯：日落后/日出前台灯自动点亮 =====
+    drawLampNight(state.hour, state.term);
+  }
+
+  // ===== 窗外树（剪影 + 季节形态 + 随风摇曳） =====
+  // 根在 (L+42, RH)；冠区高于窗顶，影子才能投进室内
+  function drawTree(t, season) {
+    const bx = L + 42;
+    const sway = Math.sin(t * 0.9) * 3;
+    ctx.strokeStyle = 'rgba(30, 30, 34, 0.95)';
+    ctx.lineWidth = 7;
+    ctx.beginPath();
+    ctx.moveTo(bx, RH);
+    ctx.quadraticCurveTo(bx - 10, RH - 95, bx - 6 + sway * 0.4, RH - 190);
+    ctx.stroke();
+    ctx.lineWidth = 3.5;
+    ctx.beginPath(); ctx.moveTo(bx - 6 + sway * 0.4, RH - 190);
+    ctx.quadraticCurveTo(bx - 22 + sway, RH - 240, bx - 34 + sway, RH - 268); ctx.stroke();
+    ctx.beginPath(); ctx.moveTo(bx - 6 + sway * 0.4, RH - 190);
+    ctx.quadraticCurveTo(bx + 16 + sway, RH - 235, bx + 28 + sway, RH - 260); ctx.stroke();
+    ctx.beginPath(); ctx.moveTo(bx - 6 + sway * 0.4, RH - 180);
+    ctx.quadraticCurveTo(bx + 2 + sway, RH - 225, bx - 4 + sway, RH - 252); ctx.stroke();
+    ctx.lineWidth = 1.5;
+    ctx.beginPath();
+    ctx.moveTo(bx - 20 + sway, RH - 228); ctx.lineTo(bx - 30 + sway, RH - 244);
+    ctx.moveTo(bx + 12 + sway, RH - 232); ctx.lineTo(bx + 22 + sway, RH - 248);
+    ctx.moveTo(bx - 6 + sway, RH - 214); ctx.lineTo(bx + 6 + sway, RH - 226);
+    ctx.stroke();
+
+    const crown = function (x, y, rx, ry, col) {
+      ctx.fillStyle = col;
+      ctx.beginPath(); ctx.ellipse(x, y, rx, ry, 0, 0, Math.PI * 2); ctx.fill();
+    };
+    if (season === 1) {
+      crown(bx - 18 + sway, RH - 252, 40, 30, 'rgba(46, 84, 58, 0.92)');
+      crown(bx + 16 + sway, RH - 246, 36, 28, 'rgba(52, 92, 62, 0.9)');
+      crown(bx - 2 + sway, RH - 232, 34, 24, 'rgba(40, 76, 52, 0.92)');
+      crown(bx - 4 + sway, RH - 266, 26, 20, 'rgba(58, 100, 66, 0.85)');
+    } else if (season === 0) {
+      crown(bx - 20 + sway, RH - 250, 24, 18, 'rgba(88, 122, 76, 0.75)');
+      crown(bx + 14 + sway, RH - 244, 20, 16, 'rgba(96, 130, 82, 0.7)');
+      crown(bx - 4 + sway, RH - 258, 16, 13, 'rgba(104, 140, 88, 0.65)');
+      ctx.fillStyle = 'rgba(235, 180, 195, 0.85)';
+      ctx.beginPath(); ctx.arc(bx - 24 + sway, RH - 258, 3, 0, Math.PI * 2); ctx.fill();
+      ctx.beginPath(); ctx.arc(bx + 8 + sway, RH - 244, 2.6, 0, Math.PI * 2); ctx.fill();
+      ctx.beginPath(); ctx.arc(bx - 6 + sway, RH - 266, 2.4, 0, Math.PI * 2); ctx.fill();
+    } else if (season === 2) {
+      crown(bx - 20 + sway, RH - 250, 28, 20, 'rgba(150, 88, 40, 0.88)');
+      crown(bx + 16 + sway, RH - 244, 24, 18, 'rgba(170, 105, 45, 0.82)');
+      crown(bx - 2 + sway, RH - 260, 18, 14, 'rgba(190, 115, 50, 0.75)');
+    }
+  }
+
+  // ===== 树影：从窗洞投进室内的枝影（形态随季节疏密、随风摇） =====
+  function drawTreeShadow(x1, x2, t, season) {
+    const sway = Math.sin(t * 0.9) * 6;
+    ctx.strokeStyle = 'rgba(5, 6, 10, 0.45)';
+    ctx.lineWidth = 2.5;
+    ctx.beginPath();
+    ctx.moveTo(L - 4, RH - 2);
+    ctx.quadraticCurveTo((L + x1) / 2, RH - 5, x1 + sway, RH - 7);
+    ctx.stroke();
+    ctx.beginPath();
+    ctx.moveTo(L * 0.82, RH - 3);
+    ctx.quadraticCurveTo((L * 0.82 + x1) / 2, RH - 9, x1 + 26 + sway, RH - 4);
+    ctx.stroke();
+    ctx.lineWidth = 1.6;
+    ctx.beginPath();
+    ctx.moveTo(L * 0.7, RH - 2);
+    ctx.quadraticCurveTo((L * 0.7 + x1) / 2, RH - 12, x1 + 40 + sway, RH - 8);
+    ctx.stroke();
+    if (season !== 3) {
+      ctx.fillStyle = 'rgba(5, 6, 10, 0.32)';
+      for (let i = 0; i < 5; i++) {
+        const ex = x1 + 16 + i * ((x2 - x1) / 5) + Math.sin(t * 0.9 + i * 1.3) * 4;
+        ctx.beginPath();
+        ctx.ellipse(ex, RH - 9 - (i % 3) * 5, 15 - i, 6 - (i % 3), 0.3, 0, Math.PI * 2);
+        ctx.fill();
+      }
+    }
+  }
+
+  // ===== 夜灯：日落后/日出前，台灯自动点亮（房间不睡） =====
+  function drawLampNight(hour, i) {
+    const s = SunModel.daySpan(i);
+    let lamp = 0;
+    if (hour >= s.set) lamp = Math.min(1, (hour - s.set) / 0.5);
+    else if (hour <= s.rise) lamp = Math.min(1, (s.rise - hour) / 0.5);
+    if (lamp <= 0.01) return;
+    const dx = L * 0.52, dy = RH - 110;
+    const lx = dx + 128, ly = dy - 30;
+    const g = ctx.createRadialGradient(lx, ly, 0, lx, ly, 130);
+    g.addColorStop(0, 'rgba(255, 195, 110, ' + (0.30 * lamp).toFixed(3) + ')');
+    g.addColorStop(1, 'rgba(255, 195, 110, 0)');
+    ctx.fillStyle = g;
+    ctx.fillRect(lx - 130, ly - 130, 260, 260);
+    ctx.fillStyle = 'rgba(255, 205, 125, ' + (0.16 * lamp).toFixed(3) + ')';
+    ctx.beginPath(); ctx.ellipse(dx + 75, dy + 4, 85, 10, 0, 0, Math.PI * 2); ctx.fill();
+    ctx.fillStyle = 'rgba(255, 212, 132, ' + (0.92 * lamp).toFixed(3) + ')';
+    ctx.beginPath();
+    ctx.moveTo(dx + 120, dy - 40); ctx.lineTo(dx + 136, dy - 40); ctx.lineTo(dx + 130, dy - 26);
+    ctx.closePath(); ctx.fill();
   }
 
   // 主渲染。state = { hour, summer, t（累计秒，尘埃动画用） }
@@ -208,7 +311,8 @@ const RoomScene = (function () {
 
     // 视口变换
     scale = Math.min(W / (L + 200), H / (RH + 160));
-    ox = (W - L * scale) / 2;
+    // 房间整体左移（用户要求：给右侧轮盘留出呼吸空间）
+    ox = (W - L * scale) / 2 - Math.min(64, W * 0.035);
     oy = (H - RH * scale) / 2 - 14;
     ctx.save();
     ctx.translate(ox, oy);
@@ -222,6 +326,9 @@ const RoomScene = (function () {
     ctx.strokeStyle = FAINT; ctx.lineWidth = 1;
     ctx.strokeRect(0, 0, L, RH);
     ctx.beginPath(); ctx.moveTo(-90, RH); ctx.lineTo(L + 110, RH); ctx.stroke();
+
+    // ===== 窗外树（季节形态 + 随风摇曳） =====
+    drawTree(state.t, seasonIdx);
 
     // ===== 窗洞：透出天空色 =====
     const skyStr = 'rgb(' + sky[0] + ',' + sky[1] + ',' + sky[2] + ')';
@@ -326,6 +433,8 @@ const RoomScene = (function () {
               ctx.fillStyle = sh;
               ctx.fillRect(x1, RH - 44, wS, 44);
             }
+            // 树影：窗外树投进光斑的枝影（随季节疏密、随风摇）
+            drawTreeShadow(x1, x2, state.t, seasonIdx);
           }
         }
 

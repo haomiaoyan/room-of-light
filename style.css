@@ -157,3 +157,37 @@ html, body {
   .hint { display: none; }
   #dial .center-name { font-size: 14px; }
 }
+
+/* ============ 节气诗句（左上淡入） ============ */
+
+#poem {
+  margin-top: 14px;
+  font-size: 14px;
+  color: #9A9488;
+  letter-spacing: 0.12em;
+  opacity: 0;
+  transition: opacity 0.8s ease;
+}
+#poem.show { opacity: 1; }
+
+/* ============ 太阳直射点（右上角纬度仪） ============ */
+
+#subsolar {
+  position: fixed;
+  right: 22px;
+  top: 36px;
+  width: 160px;
+  z-index: 6;
+}
+#subsolar svg { width: 100%; display: block; }
+.ss-title { font-size: 11px; fill: var(--ink-dim); letter-spacing: 2px; }
+.lat { stroke: rgba(110, 130, 170, 0.45); stroke-width: 1; }
+.lat.major { stroke: rgba(110, 130, 170, 0.7); }
+#ssMarker { transition: transform 0.6s cubic-bezier(0.22, 1, 0.36, 1); }
+.ss-lab { font-size: 8px; fill: #6A7080; text-anchor: start; }
+.ss-term { font-size: 11px; fill: var(--gold); letter-spacing: 1px; }
+.ss-ray { stroke: rgba(212, 165, 72, 0.5); stroke-width: 1.2; stroke-dasharray: 3 3; }
+
+@media (max-width: 900px) {
+  #subsolar { display: none; }
+}

@@ -22,6 +22,19 @@ const canvas = document.getElementById('stage');
 const slider = document.getElementById('time');
 const dialSvg = document.getElementById('dialSvg');
 const readout = document.getElementById('readout');
+const poemEl = document.getElementById('poem');
+
+// 24 节气诗句（切节气时淡入）
+const POEMS = {
+  0: '昼夜平分的那一刻', 1: '雨停了，光变轻', 2: '雨生百谷，窗前新绿',
+  3: '绿意开始漫过窗台', 4: '阳光渐满，未至极盛', 5: '忙种时光，影也疯长',
+  6: '一年中最长的白昼', 7: '热气爬上窗棂', 8: '光浓得化不开',
+  9: '第一片叶子先知道', 10: '暑气到此为止', 11: '露水折射着晨光',
+  12: '又一个昼夜平分点', 13: '露水凉了，光变斜了', 14: '窗上有了第一层薄霜',
+  15: '冬天从这扇窗开始', 16: '初雪落进光的尘埃', 17: '雪把声音都吸走了',
+  18: '最长的影子，最短的白昼', 19: '最冷的日子，光依然准点', 20: '极寒之后，白昼渐长',
+  21: '冬天认输的那一天', 22: '冰面裂开第一道缝', 23: '一声春雷，唤醒满室光尘',
+};
 
 const NS = 'http://www.w3.org/2000/svg';
 let dialRing = null;
@@ -161,6 +174,22 @@ function setTerm(i) {
   // 氛围粒子随季节切换
   RoomScene.setSeason(SunModel.season(state.term));
   updateReadout();
+  // 太阳直射点（纬度仪：金点在南北回归线间滑动）
+  const d = SunModel.declination(state.term);
+  const rad = d * Math.PI / 180;
+  const mx = 56 + 34 * Math.cos(rad);
+  const my = 52 - 34 * Math.sin(rad);
+  document.getElementById('ssMarker').style.transform = 'translate(' + mx + 'px,' + my + 'px)';
+  const ray = document.getElementById('ssRay');
+  if (ray) { ray.setAttribute('y1', my.toFixed(1)); ray.setAttribute('y2', my.toFixed(1)); }
+  document.getElementById('ssLat') && (document.getElementById('ssLat').textContent = '');
+  const latStr = Math.abs(d) < 0.05 ? '直射赤道' : (d > 0 ? '直射 ' + d.toFixed(1) + '°N' : '直射 ' + Math.abs(d).toFixed(1) + '°S');
+  document.getElementById('ssTerm').textContent = SunModel.termName(state.term) + ' — ' + latStr;
+  // 节气诗句淡入
+  poemEl.classList.remove('show');
+  void poemEl.offsetWidth;
+  poemEl.textContent = POEMS[state.term];
+  poemEl.classList.add('show');
 }
 
 // ===== 事件 =====
