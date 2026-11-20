@@ -1,0 +1,308 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>光的房间 · 视觉方向</title>
+<style>
+  :root {
+    --night: #0B0C10;
+    --bone: #C8C3B8;
+    --ash: #6A6558;
+    --solar: #D4A548;
+    --ember: #FF8246;
+    --daylight: #9BC6F2;
+    --edge: rgba(90, 85, 70, 0.35);
+    --goldsoft: rgba(212, 165, 72, 0.12);
+    --display: "Songti SC", "Source Han Serif SC", "SimSun", serif;
+    --instrument: system-ui, "Microsoft YaHei", sans-serif;
+  }
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body {
+    background: var(--night);
+    color: var(--bone);
+    font-family: var(--instrument);
+    font-size: 14px;
+    line-height: 1.7;
+    -webkit-font-smoothing: antialiased;
+  }
+  ::selection { background: var(--solar); color: var(--night); }
+
+  .wrap { max-width: 1120px; margin: 0 auto; padding: 0 clamp(24px, 5vw, 64px); }
+
+  /* 铭牌：展签式开场，不是 hero 卡片 */
+  .plaque { padding: clamp(64px, 12vh, 128px) 0 clamp(56px, 9vh, 96px); }
+  .plaque h1 {
+    font-family: var(--display);
+    font-size: clamp(52px, 9vw, 112px);
+    font-weight: 400;
+    letter-spacing: 0.16em;
+    line-height: 1.15;
+  }
+  .plaque .subtitle {
+    margin-top: 20px;
+    font-size: 18px;
+    letter-spacing: 0.14em;
+    color: #A8A294; /* 提亮至 6.1:1：首屏必须说清这是什么 */
+  }
+  .plaque .thesis {
+    margin-top: 28px;
+    font-family: var(--display);
+    font-size: clamp(20px, 3vw, 28px);
+    letter-spacing: 0.1em;
+    color: var(--solar);
+  }
+  /* 首屏展品剪影：填掉铭牌到章节之间的空场，同时预告真正的展品 */
+  .plaque .teaser {
+    margin-top: 48px;
+    display: flex;
+    align-items: flex-end;
+    gap: 40px;
+    padding: 28px 32px;
+    background: #0F1118;
+  }
+  .plaque .teaser .beam {
+    width: 44%;
+    height: 96px;
+    background: linear-gradient(200deg, rgba(212,165,72,0.32), rgba(212,165,72,0.02)); /* taste-skill-ignore: 缩略光束 */
+    transform: skewX(-18deg);
+  }
+  .plaque .teaser .beats {
+    flex: 1;
+    font-size: 13px;
+    letter-spacing: 0.12em;
+    color: #A8A294;
+    line-height: 2;
+    font-variant-numeric: tabular-nums;
+  }
+  .plaque .teaser .beats b { color: var(--gold, var(--solar)); font-weight: 400; }
+  .plaque .thesis::before {
+    content: " ";
+    display: inline-block;
+    width: 3px;
+    height: 22px;
+    background: var(--solar);
+    vertical-align: middle;
+    margin-right: 16px;
+  }
+
+  /* 章节：标题左，陈述右；不用卡片 */
+  .chapter { padding: clamp(56px, 8vh, 88px) 0; }
+  .chapter-head { display: flex; align-items: baseline; gap: 32px; margin-bottom: 40px; }
+  .chapter-head h2 {
+    font-family: var(--display);
+    font-size: 26px;
+    font-weight: 400;
+    letter-spacing: 0.24em;
+    white-space: nowrap;
+  }
+  .chapter-head p { color: #A8A294; font-size: 13px; letter-spacing: 0.08em; }
+
+  /* 色谱带：四色 UI 一条线，二色材质另列——不像色卡网格 */
+  .spectrum { display: flex; height: 96px; background: rgba(255,255,255,0.02); } /* taste-skill-ignore: 色谱边界以 tone step 承载，非装饰线 */
+  .spectrum > div {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-end;
+    padding: 12px 14px;
+    cursor: default;
+    transition: flex 0.35s cubic-bezier(0.22, 1, 0.36, 1);
+  }
+  .spectrum > div:hover { flex: 1.5; }
+  .spectrum .name { font-size: 12px; letter-spacing: 0.12em; }
+  .spectrum .hex { font-size: 10px; letter-spacing: 0.06em; opacity: 0.7; font-variant-numeric: tabular-nums; }
+  .sw-night { background: #0B0C10; color: #C8C3B8; }
+  .sw-bone { background: #C8C3B8; color: #0B0C10; }
+  .sw-ash { background: #6A6558; color: #0B0C10; }
+  .sw-solar { background: #D4A548; color: #0B0C10; }
+  .material-note { margin-top: 16px; color: #A8A294; font-size: 13px; letter-spacing: 0.06em; }
+  .materials { display: flex; gap: 24px; margin-top: 20px; }
+  .material { display: flex; align-items: center; gap: 12px; }
+  .material i { width: 28px; height: 28px; display: block; border-radius: 50%; }
+  .material span { font-size: 12px; letter-spacing: 0.1em; }
+  .material em { font-style: normal; font-size: 10px; color: var(--ash); }
+
+  /* 字族对比：左展签右仪器，不对称但闭合 */
+  .type-duo { display: grid; grid-template-columns: 1.4fr 1fr; gap: clamp(32px, 6vw, 80px); align-items: end; }
+  .type-display .sample {
+    font-family: var(--display);
+    font-size: clamp(44px, 7vw, 84px);
+    letter-spacing: 0.14em;
+    line-height: 1.2;
+  }
+  .type-instrument .sample {
+    font-size: 14px;
+    letter-spacing: 0.15em;
+    font-variant-numeric: tabular-nums;
+    line-height: 2;
+  }
+  .type-label { font-size: 11px; letter-spacing: 0.2em; color: var(--ash); margin-bottom: 18px; }
+  .scale-list { margin-top: 48px; border-top: 1px solid var(--edge); } /* taste-skill-ignore: 真表格分隔线 */
+  .scale-row {
+    display: flex; align-items: baseline; gap: 24px;
+    padding: 10px 0; border-bottom: 1px solid var(--edge); /* taste-skill-ignore: 真表格行线 */
+  }
+  .scale-row .role { width: 160px; flex-shrink: 0; font-size: 11px; color: var(--ash); letter-spacing: 0.08em; }
+  .scale-row .spec { width: 120px; flex-shrink: 0; font-size: 11px; color: var(--ash); font-variant-numeric: tabular-nums; }
+  .scale-row .demo { color: var(--bone); }
+  .scale-row.display .demo { font-family: var(--display); letter-spacing: 0.1em; }
+  .scale-row.large .demo { font-size: 26px; }
+  .scale-row.medium .demo { font-size: 19px; }
+  .scale-row.body .demo { font-size: 14px; }
+  .scale-row.small .demo { font-size: 11px; letter-spacing: 0.12em; }
+
+  /* 版式缩略：真实布局而非 ASCII 图 */
+  .layout-frame {
+    position: relative;
+    aspect-ratio: 16 / 9;
+    border: 1px solid var(--edge); /* taste-skill-ignore: 缩略图画的是屏幕边界，属界面片段 */
+    background: #0D0E13;
+    overflow: hidden;
+  }
+  .layout-frame .mini-plaque { position: absolute; top: 6%; left: 4%; }
+  .layout-frame .mini-plaque b { display: block; font-family: var(--display); font-size: clamp(11px, 1.8vw, 20px); font-weight: 400; letter-spacing: 0.14em; }
+  .layout-frame .mini-plaque small { display: block; font-size: 8px; color: var(--ash); letter-spacing: 0.1em; margin-top: 3px; }
+  .layout-frame .mini-sub { position: absolute; top: 6%; right: 4%; width: 10%; aspect-ratio: 1; border: 1px solid var(--edge); border-radius: 50%; } /* taste-skill-ignore: 界面片段内的仪器轮廓 */
+  .layout-frame .mini-room { position: absolute; left: 16%; top: 20%; width: 62%; height: 62%; border: 1px solid var(--edge); } /* taste-skill-ignore: 缩略图的房间基线 */
+  .layout-frame .mini-beam {
+    position: absolute; right: 12%; top: 24%; width: 22%; height: 58%;
+    background: linear-gradient(200deg, rgba(212,165,72,0.20), rgba(212,165,72,0.02)); /* taste-skill-ignore: 缩略图画的是光束本身，渐变是其内容非装饰 */
+    transform: skewX(-18deg);
+  }
+  .layout-frame .mini-dial { position: absolute; bottom: 12%; right: 4%; width: 12%; aspect-ratio: 1; border: 1px solid var(--solar); border-radius: 50%; } /* taste-skill-ignore */
+  .layout-frame .mini-dial::after { content: ""; position: absolute; top: -3px; left: 50%; width: 5px; height: 5px; background: var(--solar); border-radius: 50%; transform: translateX(-50%); }
+  .layout-frame .mini-panel { position: absolute; bottom: 0; left: 0; right: 0; height: 10%; border-top: 1px solid var(--edge); background: rgba(11,12,16,0.85); } /* taste-skill-ignore */
+  .layout-frame .mini-panel i { position: absolute; left: 4%; top: 50%; width: 30%; height: 2px; background: var(--solar); transform: translateY(-50%); }
+  .align-notes { display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 24px; margin-top: 28px; }
+  .align-notes div { border-left: 1px solid var(--solar); padding-left: 14px; } /* taste-skill-ignore: 对齐指引的金色索引条 */
+  .align-notes b { display: block; font-size: 12px; font-weight: 400; letter-spacing: 0.1em; }
+  .align-notes span { font-size: 11px; color: var(--ash); }
+
+  /* 原则：四行陈述，不编号 */
+  .principles { display: flex; flex-direction: column; }
+  .principle {
+    display: flex; align-items: baseline; gap: 28px;
+    padding: 22px 0; border-bottom: 1px solid var(--edge); /* taste-skill-ignore: 原则清单行线 */
+  }
+  .principle:first-child { border-top: 1px solid var(--edge); } /* taste-skill-ignore: 原则清单首行边界 */
+  .principle .mark { width: 3px; height: 28px; background: var(--solar); flex-shrink: 0; }
+  .principle p { font-family: var(--display); font-size: clamp(17px, 2.4vw, 24px); letter-spacing: 0.1em; }
+  .principle span { margin-left: auto; font-size: 11px; color: var(--ash); letter-spacing: 0.08em; text-align: right; }
+
+  footer { padding: 48px 0 64px; color: var(--ash); font-size: 11px; letter-spacing: 0.12em; }
+
+  :focus-visible { outline: 2px solid var(--bone); outline-offset: 3px; }
+
+  @media (max-width: 760px) {
+    .chapter-head { flex-direction: column; gap: 8px; }
+    .type-duo { grid-template-columns: 1fr; gap: 40px; }
+    .scale-row .role { width: 92px; }
+    .scale-row .spec { width: 76px; }
+    .principle { flex-wrap: wrap; gap: 14px; }
+    .principle span { margin-left: 0; width: 100%; text-align: left; padding-left: 31px; }
+    .spectrum { height: 76px; }
+    .spectrum > div { padding: 8px; }
+    .materials { flex-wrap: wrap; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    html { scroll-behavior: auto; }
+    .spectrum > div { transition: none; }
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <header class="plaque">
+    <h1>光的房间</h1>
+    <p class="subtitle">视觉方向 · 配色 / 字体 / 版式 token 系统 · v1</p>
+    <p class="thesis">做成博物馆展签，而不是仪表盘。</p>
+    <div class="teaser">
+      <div class="beam" aria-hidden="true"></div>
+      <div class="beats">一扇朝东的窗 · 二十四节气 · 一天的光<br><b>6:00 — 20:00</b>　拖动时刻，光穿过房间<br>这是它的视觉方向 —— 颜色、字体、版式</div>
+    </div>
+  </header>
+
+  <section class="chapter" aria-labelledby="color-h">
+    <div class="chapter-head">
+      <h2 id="color-h">颜色</h2>
+      <p>一地、一墨、一强调。金色只标记「当前与时间」。</p>
+    </div>
+    <div class="spectrum">
+      <div class="sw-night" title="唯一地面色"><span class="name">night</span><span class="hex">#0B0C10</span></div>
+      <div class="sw-bone" title="主墨色"><span class="name">bone</span><span class="hex">#C8C3B8</span></div>
+      <div class="sw-ash" title="次墨色"><span class="name">ash</span><span class="hex">#6A6558</span></div>
+      <div class="sw-solar" title="唯一强调色"><span class="name">solar</span><span class="hex">#D4A548</span></div>
+    </div>
+    <p class="material-note">以下两色只在光的物理渲染中出现，永远不上 UI。那是展品，不是标签。</p>
+    <div class="materials">
+      <div class="material"><i style="background:#FF8246"></i><span>ember <em>#FF8246</em></span></div>
+      <div class="material"><i style="background:#9BC6F2"></i><span>daylight <em>#9BC6F2</em></span></div>
+    </div>
+  </section>
+
+  <section class="chapter" aria-labelledby="type-h">
+    <div class="chapter-head">
+      <h2 id="type-h">字体</h2>
+      <p>两字族分工：宋体写节气，仪器字读时间。</p>
+    </div>
+    <div class="type-duo">
+      <div class="type-display">
+        <p class="type-label">DISPLAY · SONGTI / SERIF</p>
+        <p class="sample">最长的<br>白昼</p>
+      </div>
+      <div class="type-instrument">
+        <p class="type-label">INSTRUMENT · SYSTEM UI</p>
+        <p class="sample">夏至 — 直射 23.4°N<br>09:30<br>点击或滚轮换节气</p>
+      </div>
+    </div>
+    <div class="scale-list">
+      <div class="scale-row display large"><span class="role">展签标题</span><span class="spec">26px / 300 / .3em</span><span class="demo">光的房间</span></div>
+      <div class="scale-row display medium"><span class="role">轮盘中心</span><span class="spec">19px / 400 / 2px</span><span class="demo">夏至</span></div>
+      <div class="scale-row body"><span class="role">节气诗句</span><span class="spec">14px / 400 / .12em</span><span class="demo">一年中最长的白昼</span></div>
+      <div class="scale-row small"><span class="role">读数与标签</span><span class="spec">13px / tabular-nums</span><span class="demo">夏至 · 09:30 · 23.4°N</span></div>
+      <div class="scale-row small"><span class="role">轮盘主节气</span><span class="spec">13px / 500 / 金</span><span class="demo">春分　夏至　秋分　冬至</span></div>
+    </div>
+  </section>
+
+  <section class="chapter" aria-labelledby="layout-h">
+    <div class="chapter-head">
+      <h2 id="layout-h">版式</h2>
+      <p>铭牌 → 展品 → 仪器 → 操作台。每一屏只允许一个高亮块。</p>
+    </div>
+    <div class="layout-frame" data-ui role="img" aria-label="版式缩略：左上铭牌，右上纬度仪，中间房间与光束，右下节气轮盘，底部时刻面板">
+      <div class="mini-plaque"><b>光的房间</b><small>夏至 · 09:30 · 直射 23.4°N</small></div>
+      <div class="mini-sub" aria-hidden="true"></div>
+      <div class="mini-room" aria-hidden="true"></div>
+      <div class="mini-beam" aria-hidden="true"></div>
+      <div class="mini-dial" aria-hidden="true"></div>
+      <div class="mini-panel" aria-hidden="true"><i></i></div>
+    </div>
+    <div class="align-notes">
+      <div><b>左 40 · 右 22</b><span>刻意不等：读与调的层级差</span></div>
+      <div><b>顶部基线 36</b><span>铭牌与纬度仪共用</span></div>
+      <div><b>底部气口 92</b><span>轮盘下沿不贴面板</span></div>
+      <div><b>房间左移 64</b><span>展品可越界，文本不可</span></div>
+    </div>
+  </section>
+
+  <section class="chapter" aria-labelledby="principles-h">
+    <div class="chapter-head">
+      <h2 id="principles-h">原则</h2>
+      <p>四条，从题材里长出来，不套在任何项目上都成立。</p>
+    </div>
+    <div class="principles">
+      <div class="principle"><span class="mark" aria-hidden="true"></span><p>光是唯一主角</p><span>UI 退到暗部，金色只标记当前与时间</span></div>
+      <div class="principle"><span class="mark" aria-hidden="true"></span><p>真实天文驱动视觉</p><span>变化来自公式，不是预设动画</span></div>
+      <div class="principle"><span class="mark" aria-hidden="true"></span><p>展签而非仪表盘</p><span>方角、细线、无卡片套件</span></div>
+      <div class="principle"><span class="mark" aria-hidden="true"></span><p>零依赖</p><span>原生 CSS / JS / Canvas，双击即开</span></div>
+    </div>
+  </section>
+
+  <footer>光的房间 · 视觉方向 v1 · 2026-11-20 · 与 docs/visual-direction.md 同源</footer>
+
+</div>
+</body>
+</html>

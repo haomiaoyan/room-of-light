@@ -1,0 +1,1957 @@
+{
+ "url": "http://127.0.0.1:8124/direction-demo.html",
+ "at": "2026-11-20T13:18:34.955Z",
+ "allow": [],
+ "viewports": [
+  {
+   "width": 1440,
+   "height": 900,
+   "load": "load",
+   "screens": 4,
+   "filled": [
+    0.29,
+    0.09,
+    0.4,
+    0.09
+   ],
+   "motion": {
+    "elements": 0,
+    "css": 0,
+    "transitions": 0,
+    "scripted": 0,
+    "videos": 0,
+    "playingVideos": 0
+   },
+   "metrics": {
+    "viewport": {
+     "w": 1440,
+     "h": 900
+    },
+    "page": {
+     "height": 3374,
+     "screens": 3.7,
+     "words": 156,
+     "img": 0,
+     "video": 0,
+     "canvas": 0,
+     "svg": 0,
+     "sections": 4,
+     "horizontalOverflow": 0,
+     "overflowCulprits": [],
+     "uiFragments": 1,
+     "uiAbuse": false,
+     "realPictures": 0,
+     "videoCount": 0,
+     "uiPictures": 1,
+     "pictureSamples": [],
+     "blendText": 0,
+     "sideScrollers": 0,
+     "brokenImages": [],
+     "emoji": [],
+     "videosNoPoster": 0
+    },
+    "hero": {
+     "text": "光的房间",
+     "words": 1,
+     "chars": 4,
+     "lines": 1,
+     "size": 112,
+     "vw": 7.8,
+     "font": "Songti SC",
+     "weight": 400,
+     "tracking": 0.16,
+     "leading": 1.15,
+     "upper": false,
+     "italic": false,
+     "mono": false,
+     "align": "left",
+     "position": "center",
+     "widthRatio": 0.69,
+     "top": 108,
+     "tag": "h1",
+     "kind": "heading"
+    },
+    "h1": {
+     "text": "光的房间",
+     "words": 1,
+     "lines": 1,
+     "size": 112,
+     "font": "Songti SC"
+    },
+    "headings": [
+     {
+      "text": "光的房间",
+      "words": 1,
+      "chars": 4,
+      "lines": 1,
+      "size": 112,
+      "vw": 7.8,
+      "font": "Songti SC",
+      "weight": 400,
+      "tracking": 0.16,
+      "leading": 1.15,
+      "upper": false,
+      "italic": false,
+      "mono": false,
+      "align": "left",
+      "position": "center",
+      "widthRatio": 0.69,
+      "top": 108,
+      "tag": "h1",
+      "kind": "heading"
+     },
+     {
+      "text": "做成博物馆展签，而不是仪表盘。",
+      "words": 1,
+      "chars": 15,
+      "lines": 1,
+      "size": 28,
+      "vw": 1.9,
+      "font": "Songti SC",
+      "weight": 400,
+      "tracking": 0.1,
+      "leading": 1.7,
+      "upper": false,
+      "italic": false,
+      "mono": false,
+      "align": "left",
+      "position": "center",
+      "widthRatio": 0.69,
+      "top": 315,
+      "tag": "p",
+      "kind": "statement"
+     },
+     {
+      "text": "最长的 白昼",
+      "words": 2,
+      "chars": 6,
+      "lines": 2,
+      "size": 84,
+      "vw": 5.8,
+      "font": "Songti SC",
+      "weight": 400,
+      "tracking": 0.14,
+      "leading": 1.2,
+      "upper": false,
+      "italic": false,
+      "mono": false,
+      "align": "left",
+      "position": "left",
+      "widthRatio": 0.37,
+      "top": 1247,
+      "tag": "p",
+      "kind": "statement"
+     }
+    ],
+    "headingSummary": {
+     "count": 3,
+     "maxLines": 2,
+     "over2Lines": 0,
+     "statements": 2,
+     "centered": 0,
+     "medianWords": 2,
+     "mixedFontHeadings": 0
+    },
+    "type": {
+     "families": [
+      {
+       "family": "system-ui",
+       "share": 0.92,
+       "mono": false
+      },
+      {
+       "family": "Songti SC",
+       "share": 0.08,
+       "mono": false
+      }
+     ],
+     "familyCount": 2,
+     "sizes": [
+      10,
+      11,
+      12,
+      13,
+      14,
+      18,
+      19,
+      24,
+      26,
+      28,
+      84,
+      112
+     ],
+     "sizeCount": 12,
+     "notLoaded": [],
+     "body": null,
+     "measureChars": null,
+     "max": {
+      "size": 112,
+      "vw": 7.8,
+      "font": "Songti SC",
+      "text": "光的房间"
+     },
+     "monoShare": 0,
+     "monoProseShare": 0,
+     "monoFamilies": [],
+     "monoSamples": [],
+     "microLabels": 6,
+     "microLabelShare": 0.14,
+     "microSamples": [
+      "以下两色只在光的物理渲染中出现，永远不上 UI。那是展品，不是标签。",
+      "#FF8246",
+      "#9BC6F2",
+      "DISPLAY · SONGTI / SERIF",
+      "INSTRUMENT · SYSTEM UI",
+      "UI 退到暗部，金色只标记当前与时间"
+     ],
+     "upperShare": 0.14,
+     "centerShare": 0,
+     "smallText": 13
+    },
+    "eyebrows": [
+     {
+      "text": "DISPLAY · SONGTI / SERIF",
+      "above": "最长的 白昼",
+      "upper": true,
+      "tracked": true,
+      "mono": false,
+      "pill": false,
+      "size": 11,
+      "top": 1210
+     }
+    ],
+    "numbered": [],
+    "color": {
+     "bodyBg": "#0b0c10",
+     "bodyBgHsl": {
+      "h": 228,
+      "s": 0.19,
+      "l": 0.05
+     },
+     "dark": true,
+     "sectionBgs": [
+      {
+       "color": "#0d0e13",
+       "top": 1969,
+       "hsl": {
+        "h": 230,
+        "s": 0.19,
+        "l": 0.06
+       }
+      }
+     ],
+     "textColors": [
+      {
+       "color": "#6a6558",
+       "share": 0.44
+      },
+      {
+       "color": "#a8a294",
+       "share": 0.27
+      },
+      {
+       "color": "#c8c3b8",
+       "share": 0.22
+      },
+      {
+       "color": "#0b0c10",
+       "share": 0.04
+      },
+      {
+       "color": "#d4a548",
+       "share": 0.03
+      }
+     ],
+     "button": null,
+     "lowContrast": [
+      {
+       "text": "#6A6558",
+       "ratio": 3.4,
+       "need": 4.5,
+       "size": 10,
+       "fg": "#0b0c10",
+       "bg": "#6a6558"
+      },
+      {
+       "text": "#FF8246",
+       "ratio": 3.4,
+       "need": 4.5,
+       "size": 10,
+       "fg": "#6a6558",
+       "bg": "#0b0c10"
+      },
+      {
+       "text": "#9BC6F2",
+       "ratio": 3.4,
+       "need": 4.5,
+       "size": 10,
+       "fg": "#6a6558",
+       "bg": "#0b0c10"
+      },
+      {
+       "text": "DISPLAY · SONGTI / SERIF",
+       "ratio": 3.4,
+       "need": 4.5,
+       "size": 11,
+       "fg": "#6a6558",
+       "bg": "#0b0c10"
+      },
+      {
+       "text": "INSTRUMENT · SYSTEM UI",
+       "ratio": 3.4,
+       "need": 4.5,
+       "size": 11,
+       "fg": "#6a6558",
+       "bg": "#0b0c10"
+      },
+      {
+       "text": "展签标题",
+       "ratio": 3.4,
+       "need": 4.5,
+       "size": 11,
+       "fg": "#6a6558",
+       "bg": "#0b0c10"
+      }
+     ]
+    },
+    "buttons": {
+     "count": 0,
+     "inHero": 0,
+     "withShadow": 0,
+     "withGradient": 0,
+     "mono": 0,
+     "upper": 0,
+     "heroLabels": []
+    },
+    "surfaces": {
+     "shadowStatic": 0,
+     "shadowOverlay": 0,
+     "shadowSamples": [],
+     "gradients": 2,
+     "scrims": 0,
+     "gradientSamples": [
+      "div.beam → linear-gradient(200deg, rgba(212, 165, 72, 0.32), rgba(212, 165, 72, 0.02))",
+      "div.mini-beam → linear-gradient(200deg, rgba(212, 165, 72, 0.2), rgba(212, 165, 72, 0.02))"
+     ],
+     "gradientText": 0,
+     "hairlines": 10,
+     "hairlineSamples": [
+      "div.scale-list 992px",
+      "div.scale-row.display 992px",
+      "div.scale-row.display 992px",
+      "div.scale-row.body 992px",
+      "div.scale-row.small 992px"
+     ],
+     "outlinedBoxes": 0,
+     "dashed": 0,
+     "blurred": 0,
+     "roundedBoxes": 0,
+     "boxRadius": 0,
+     "squareMedia": 0,
+     "roundedMedia": 0,
+     "mediaRadius": 0,
+     "textShadow": 0,
+     "cardRows": [
+      {
+       "count": 3,
+       "iconTopped": false,
+       "rounded": false,
+       "top": 800
+      }
+     ]
+    },
+    "heroMedia": [],
+    "nav": {
+     "links": 0,
+     "fixed": false,
+     "height": 644,
+     "floatingPill": false,
+     "blur": false
+    },
+    "fontsLoaded": []
+   },
+   "layout": {
+    "viewport": {
+     "w": 1440,
+     "h": 900
+    },
+    "pageH": 3374,
+    "margins": {
+     "left": 224,
+     "right": 224
+    },
+    "sections": [
+     {
+      "sel": "header.plaque",
+      "tag": "header",
+      "top": 0,
+      "height": 644,
+      "words": 25,
+      "media": 0,
+      "middle": 0,
+      "heading": {
+       "text": "光的房间",
+       "size": 112,
+       "tag": "h1"
+      },
+      "left": 224,
+      "right": 461,
+      "textLeft": 224,
+      "textRight": 461,
+      "fullBleed": false,
+      "footer": false,
+      "hero": true,
+      "continues": false,
+      "pinned": false
+     },
+     {
+      "sel": "section.chapter",
+      "tag": "section",
+      "top": 644,
+      "height": 410,
+      "words": 16,
+      "media": 0,
+      "middle": 201,
+      "heading": {
+       "text": "颜色",
+       "size": 26,
+       "tag": "h2"
+      },
+      "left": 224,
+      "right": 409,
+      "textLeft": 224,
+      "textRight": 409,
+      "fullBleed": false,
+      "footer": false,
+      "hero": false,
+      "continues": false,
+      "pinned": false
+     },
+     {
+      "sel": "section.chapter",
+      "tag": "section",
+      "top": 1054,
+      "height": 758,
+      "words": 59,
+      "media": 0,
+      "middle": 148,
+      "heading": {
+       "text": "最长的",
+       "size": 84,
+       "tag": "p"
+      },
+      "left": 224,
+      "right": 417,
+      "textLeft": 224,
+      "textRight": 417,
+      "fullBleed": false,
+      "footer": false,
+      "hero": false,
+      "continues": false,
+      "pinned": false
+     },
+     {
+      "sel": "section.chapter",
+      "tag": "section",
+      "top": 1812,
+      "height": 858,
+      "words": 30,
+      "media": 0,
+      "middle": 166,
+      "heading": {
+       "text": "版式",
+       "size": 26,
+       "tag": "h2"
+      },
+      "left": 224,
+      "right": 329,
+      "textLeft": 224,
+      "textRight": 329,
+      "fullBleed": false,
+      "footer": false,
+      "hero": false,
+      "continues": false,
+      "pinned": false
+     },
+     {
+      "sel": "section.chapter",
+      "tag": "section",
+      "top": 2671,
+      "height": 572,
+      "words": 16,
+      "media": 0,
+      "middle": 271,
+      "heading": {
+       "text": "原则",
+       "size": 26,
+       "tag": "h2"
+      },
+      "left": 224,
+      "right": 224,
+      "textLeft": 224,
+      "textRight": 224,
+      "fullBleed": false,
+      "footer": false,
+      "hero": false,
+      "continues": false,
+      "pinned": false
+     },
+     {
+      "sel": "footer",
+      "tag": "footer",
+      "top": 3243,
+      "height": 131,
+      "words": 11,
+      "media": 0,
+      "middle": 0,
+      "heading": null,
+      "left": 224,
+      "right": 776,
+      "textLeft": 224,
+      "textRight": 776,
+      "fullBleed": false,
+      "footer": true,
+      "hero": false,
+      "continues": false,
+      "pinned": false
+     }
+    ],
+    "gaps": [
+     {
+      "top": 2052,
+      "height": 504
+     }
+    ],
+    "h1s": [
+     {
+      "text": "光的房间",
+      "size": 112,
+      "top": 108,
+      "firstScreen": true
+     }
+    ],
+    "edgeText": [],
+    "edges": [
+     {
+      "x": 224,
+      "n": 5
+     }
+    ],
+    "leftBlocks": 5,
+    "bodySize": 11,
+    "stage": false,
+    "explains": true,
+    "slivers": [],
+    "voidShare": 0.23,
+    "voidBox": {
+     "x": 1020,
+     "y": 120,
+     "w": 420,
+     "h": 720
+    }
+   },
+   "app": null,
+   "consoleErrors": []
+  },
+  {
+   "width": 768,
+   "height": 1024,
+   "load": "load",
+   "screens": 4,
+   "filled": [
+    0.41,
+    0.23,
+    0.37,
+    0.1
+   ],
+   "motion": {
+    "elements": 0,
+    "css": 0,
+    "transitions": 0,
+    "scripted": 0,
+    "videos": 0,
+    "playingVideos": 0
+   },
+   "metrics": {
+    "viewport": {
+     "w": 768,
+     "h": 1024
+    },
+    "page": {
+     "height": 3230,
+     "screens": 3.2,
+     "words": 156,
+     "img": 0,
+     "video": 0,
+     "canvas": 0,
+     "svg": 0,
+     "sections": 4,
+     "horizontalOverflow": 0,
+     "overflowCulprits": [],
+     "uiFragments": 1,
+     "uiAbuse": false,
+     "realPictures": 0,
+     "videoCount": 0,
+     "uiPictures": 1,
+     "pictureSamples": [],
+     "blendText": 0,
+     "sideScrollers": 0,
+     "brokenImages": [],
+     "emoji": [],
+     "videosNoPoster": 0
+    },
+    "hero": {
+     "text": "光的房间",
+     "words": 1,
+     "chars": 4,
+     "lines": 1,
+     "size": 69.1,
+     "vw": 9,
+     "font": "Songti SC",
+     "weight": 400,
+     "tracking": 0.16,
+     "leading": 1.15,
+     "upper": false,
+     "italic": false,
+     "mono": false,
+     "align": "left",
+     "position": "center",
+     "widthRatio": 0.9,
+     "top": 123,
+     "tag": "h1",
+     "kind": "heading"
+    },
+    "h1": {
+     "text": "光的房间",
+     "words": 1,
+     "lines": 1,
+     "size": 69.1,
+     "font": "Songti SC"
+    },
+    "headings": [
+     {
+      "text": "光的房间",
+      "words": 1,
+      "chars": 4,
+      "lines": 1,
+      "size": 69.1,
+      "vw": 9,
+      "font": "Songti SC",
+      "weight": 400,
+      "tracking": 0.16,
+      "leading": 1.15,
+      "upper": false,
+      "italic": false,
+      "mono": false,
+      "align": "left",
+      "position": "center",
+      "widthRatio": 0.9,
+      "top": 123,
+      "tag": "h1",
+      "kind": "heading"
+     },
+     {
+      "text": "颜色",
+      "words": 1,
+      "chars": 2,
+      "lines": 1,
+      "size": 26,
+      "vw": 3.4,
+      "font": "Songti SC",
+      "weight": 400,
+      "tracking": 0.24,
+      "leading": 1.7,
+      "upper": false,
+      "italic": false,
+      "mono": false,
+      "align": "left",
+      "position": "left",
+      "widthRatio": 0.08,
+      "top": 694,
+      "tag": "h2",
+      "kind": "heading"
+     },
+     {
+      "text": "字体",
+      "words": 1,
+      "chars": 2,
+      "lines": 1,
+      "size": 26,
+      "vw": 3.4,
+      "font": "Songti SC",
+      "weight": 400,
+      "tracking": 0.24,
+      "leading": 1.7,
+      "upper": false,
+      "italic": false,
+      "mono": false,
+      "align": "left",
+      "position": "left",
+      "widthRatio": 0.08,
+      "top": 1124,
+      "tag": "h2",
+      "kind": "heading"
+     },
+     {
+      "text": "最长的 白昼",
+      "words": 2,
+      "chars": 6,
+      "lines": 2,
+      "size": 53.8,
+      "vw": 7,
+      "font": "Songti SC",
+      "weight": 400,
+      "tracking": 0.14,
+      "leading": 1.2,
+      "upper": false,
+      "italic": false,
+      "mono": false,
+      "align": "left",
+      "position": "left",
+      "widthRatio": 0.49,
+      "top": 1245,
+      "tag": "p",
+      "kind": "statement"
+     },
+     {
+      "text": "光的房间",
+      "words": 1,
+      "chars": 4,
+      "lines": 1,
+      "size": 26,
+      "vw": 3.4,
+      "font": "Songti SC",
+      "weight": 400,
+      "tracking": 0.1,
+      "leading": 1.7,
+      "upper": false,
+      "italic": false,
+      "mono": false,
+      "align": "left",
+      "position": "center",
+      "widthRatio": 0.15,
+      "top": 1433,
+      "tag": "span",
+      "kind": "heading"
+     },
+     {
+      "text": "版式",
+      "words": 1,
+      "chars": 2,
+      "lines": 1,
+      "size": 26,
+      "vw": 3.4,
+      "font": "Songti SC",
+      "weight": 400,
+      "tracking": 0.24,
+      "leading": 1.7,
+      "upper": false,
+      "italic": false,
+      "mono": false,
+      "align": "left",
+      "position": "left",
+      "widthRatio": 0.08,
+      "top": 1830,
+      "tag": "h2",
+      "kind": "heading"
+     },
+     {
+      "text": "原则",
+      "words": 1,
+      "chars": 2,
+      "lines": 1,
+      "size": 26,
+      "vw": 3.4,
+      "font": "Songti SC",
+      "weight": 400,
+      "tracking": 0.24,
+      "leading": 1.7,
+      "upper": false,
+      "italic": false,
+      "mono": false,
+      "align": "left",
+      "position": "left",
+      "widthRatio": 0.08,
+      "top": 2607,
+      "tag": "h2",
+      "kind": "heading"
+     }
+    ],
+    "headingSummary": {
+     "count": 7,
+     "maxLines": 2,
+     "over2Lines": 0,
+     "statements": 1,
+     "centered": 0,
+     "medianWords": 1,
+     "mixedFontHeadings": 0
+    },
+    "type": {
+     "families": [
+      {
+       "family": "system-ui",
+       "share": 0.92,
+       "mono": false
+      },
+      {
+       "family": "Songti SC",
+       "share": 0.08,
+       "mono": false
+      }
+     ],
+     "familyCount": 2,
+     "sizes": [
+      10,
+      11,
+      12,
+      13,
+      14,
+      18,
+      19,
+      23,
+      26,
+      54,
+      69
+     ],
+     "sizeCount": 11,
+     "notLoaded": [],
+     "body": null,
+     "measureChars": null,
+     "max": {
+      "size": 69.1,
+      "vw": 9,
+      "font": "Songti SC",
+      "text": "光的房间"
+     },
+     "monoShare": 0,
+     "monoProseShare": 0,
+     "monoFamilies": [],
+     "monoSamples": [],
+     "microLabels": 6,
+     "microLabelShare": 0.14,
+     "microSamples": [
+      "以下两色只在光的物理渲染中出现，永远不上 UI。那是展品，不是标签。",
+      "#FF8246",
+      "#9BC6F2",
+      "DISPLAY · SONGTI / SERIF",
+      "INSTRUMENT · SYSTEM UI",
+      "UI 退到暗部，金色只标记当前与时间"
+     ],
+     "upperShare": 0.14,
+     "centerShare": 0,
+     "smallText": 13
+    },
+    "eyebrows": [
+     {
+      "text": "DISPLAY · SONGTI / SERIF",
+      "above": "最长的 白昼",
+      "upper": true,
+      "tracked": true,
+      "mono": false,
+      "pill": false,
+      "size": 11,
+      "top": 1208
+     }
+    ],
+    "numbered": [],
+    "color": {
+     "bodyBg": "#0b0c10",
+     "bodyBgHsl": {
+      "h": 228,
+      "s": 0.19,
+      "l": 0.05
+     },
+     "dark": true,
+     "sectionBgs": [
+      {
+       "color": "#0d0e13",
+       "top": 1914,
+       "hsl": {
+        "h": 230,
+        "s": 0.19,
+        "l": 0.06
+       }
+      }
+     ],
+     "textColors": [
+      {
+       "color": "#6a6558",
+       "share": 0.44
+      },
+      {
+       "color": "#a8a294",
+       "share": 0.27
+      },
+      {
+       "color": "#c8c3b8",
+       "share": 0.22
+      },
+      {
+       "color": "#0b0c10",
+       "share": 0.04
+      },
+      {
+       "color": "#d4a548",
+       "share": 0.03
+      }
+     ],
+     "button": null,
+     "lowContrast": [
+      {
+       "text": "#6A6558",
+       "ratio": 3.4,
+       "need": 4.5,
+       "size": 10,
+       "fg": "#0b0c10",
+       "bg": "#6a6558"
+      },
+      {
+       "text": "#FF8246",
+       "ratio": 3.4,
+       "need": 4.5,
+       "size": 10,
+       "fg": "#6a6558",
+       "bg": "#0b0c10"
+      },
+      {
+       "text": "#9BC6F2",
+       "ratio": 3.4,
+       "need": 4.5,
+       "size": 10,
+       "fg": "#6a6558",
+       "bg": "#0b0c10"
+      },
+      {
+       "text": "DISPLAY · SONGTI / SERIF",
+       "ratio": 3.4,
+       "need": 4.5,
+       "size": 11,
+       "fg": "#6a6558",
+       "bg": "#0b0c10"
+      },
+      {
+       "text": "INSTRUMENT · SYSTEM UI",
+       "ratio": 3.4,
+       "need": 4.5,
+       "size": 11,
+       "fg": "#6a6558",
+       "bg": "#0b0c10"
+      },
+      {
+       "text": "展签标题",
+       "ratio": 3.4,
+       "need": 4.5,
+       "size": 11,
+       "fg": "#6a6558",
+       "bg": "#0b0c10"
+      }
+     ]
+    },
+    "buttons": {
+     "count": 0,
+     "inHero": 0,
+     "withShadow": 0,
+     "withGradient": 0,
+     "mono": 0,
+     "upper": 0,
+     "heroLabels": []
+    },
+    "surfaces": {
+     "shadowStatic": 0,
+     "shadowOverlay": 0,
+     "shadowSamples": [],
+     "gradients": 2,
+     "scrims": 0,
+     "gradientSamples": [
+      "div.beam → linear-gradient(200deg, rgba(212, 165, 72, 0.32), rgba(212, 165, 72, 0.02))",
+      "div.mini-beam → linear-gradient(200deg, rgba(212, 165, 72, 0.2), rgba(212, 165, 72, 0.02))"
+     ],
+     "gradientText": 0,
+     "hairlines": 10,
+     "hairlineSamples": [
+      "div.scale-list 691px",
+      "div.scale-row.display 691px",
+      "div.scale-row.display 691px",
+      "div.scale-row.body 691px",
+      "div.scale-row.small 691px"
+     ],
+     "outlinedBoxes": 0,
+     "dashed": 0,
+     "blurred": 0,
+     "roundedBoxes": 0,
+     "boxRadius": 0,
+     "squareMedia": 0,
+     "roundedMedia": 0,
+     "mediaRadius": 0,
+     "textShadow": 0,
+     "cardRows": [
+      {
+       "count": 3,
+       "iconTopped": false,
+       "rounded": false,
+       "top": 778
+      }
+     ]
+    },
+    "heroMedia": [],
+    "nav": {
+     "links": 0,
+     "fixed": false,
+     "height": 612,
+     "floatingPill": false,
+     "blur": false
+    },
+    "fontsLoaded": []
+   },
+   "layout": {
+    "viewport": {
+     "w": 768,
+     "h": 1024
+    },
+    "pageH": 3230,
+    "margins": {
+     "left": 38,
+     "right": 38
+    },
+    "sections": [
+     {
+      "sel": "header.plaque",
+      "tag": "header",
+      "top": 0,
+      "height": 612,
+      "words": 25,
+      "media": 0,
+      "middle": 0,
+      "heading": {
+       "text": "光的房间",
+       "size": 69,
+       "tag": "h1"
+      },
+      "left": 38,
+      "right": 107,
+      "textLeft": 38,
+      "textRight": 107,
+      "fullBleed": false,
+      "footer": false,
+      "hero": true,
+      "continues": false,
+      "pinned": false
+     },
+     {
+      "sel": "section.chapter",
+      "tag": "section",
+      "top": 612,
+      "height": 430,
+      "words": 16,
+      "media": 0,
+      "middle": 86,
+      "heading": {
+       "text": "颜色",
+       "size": 26,
+       "tag": "h2"
+      },
+      "left": 38,
+      "right": 149,
+      "textLeft": 38,
+      "textRight": 149,
+      "fullBleed": false,
+      "footer": false,
+      "hero": false,
+      "continues": false,
+      "pinned": false
+     },
+     {
+      "sel": "section.chapter",
+      "tag": "section",
+      "top": 1042,
+      "height": 705,
+      "words": 59,
+      "media": 0,
+      "middle": 0,
+      "heading": {
+       "text": "最长的",
+       "size": 54,
+       "tag": "p"
+      },
+      "left": 38,
+      "right": 120,
+      "textLeft": 38,
+      "textRight": 120,
+      "fullBleed": false,
+      "footer": false,
+      "hero": false,
+      "continues": false,
+      "pinned": false
+     },
+     {
+      "sel": "section.chapter",
+      "tag": "section",
+      "top": 1748,
+      "height": 777,
+      "words": 30,
+      "media": 0,
+      "middle": 15,
+      "heading": {
+       "text": "版式",
+       "size": 26,
+       "tag": "h2"
+      },
+      "left": 38,
+      "right": 150,
+      "textLeft": 38,
+      "textRight": 150,
+      "fullBleed": false,
+      "footer": false,
+      "hero": false,
+      "continues": false,
+      "pinned": false
+     },
+     {
+      "sel": "section.chapter",
+      "tag": "section",
+      "top": 2525,
+      "height": 574,
+      "words": 16,
+      "media": 0,
+      "middle": 76,
+      "heading": {
+       "text": "原则",
+       "size": 26,
+       "tag": "h2"
+      },
+      "left": 38,
+      "right": 38,
+      "textLeft": 38,
+      "textRight": 38,
+      "fullBleed": false,
+      "footer": false,
+      "hero": false,
+      "continues": false,
+      "pinned": false
+     },
+     {
+      "sel": "footer",
+      "tag": "footer",
+      "top": 3099,
+      "height": 131,
+      "words": 11,
+      "media": 0,
+      "middle": 0,
+      "heading": null,
+      "left": 38,
+      "right": 290,
+      "textLeft": 38,
+      "textRight": 290,
+      "fullBleed": false,
+      "footer": true,
+      "hero": false,
+      "continues": false,
+      "pinned": false
+     }
+    ],
+    "gaps": [
+     {
+      "top": 1976,
+      "height": 356
+     }
+    ],
+    "h1s": [
+     {
+      "text": "光的房间",
+      "size": 69,
+      "top": 123,
+      "firstScreen": true
+     }
+    ],
+    "edgeText": [],
+    "edges": [
+     {
+      "x": 38,
+      "n": 5
+     }
+    ],
+    "leftBlocks": 5,
+    "bodySize": 11,
+    "stage": false,
+    "explains": true,
+    "slivers": [],
+    "voidShare": 0,
+    "voidBox": null
+   },
+   "app": null,
+   "consoleErrors": []
+  },
+  {
+   "width": 390,
+   "height": 844,
+   "load": "load",
+   "screens": 5,
+   "filled": [
+    0.41,
+    0.45,
+    0.43,
+    0.25,
+    0.21
+   ],
+   "motion": {
+    "elements": 0,
+    "css": 0,
+    "transitions": 0,
+    "scripted": 0,
+    "videos": 0,
+    "playingVideos": 0
+   },
+   "metrics": {
+    "viewport": {
+     "w": 390,
+     "h": 844
+    },
+    "page": {
+     "height": 3707,
+     "screens": 4.4,
+     "words": 156,
+     "img": 0,
+     "video": 0,
+     "canvas": 0,
+     "svg": 0,
+     "sections": 4,
+     "horizontalOverflow": 0,
+     "overflowCulprits": [],
+     "uiFragments": 1,
+     "uiAbuse": false,
+     "realPictures": 0,
+     "videoCount": 0,
+     "uiPictures": 0,
+     "pictureSamples": [],
+     "blendText": 0,
+     "sideScrollers": 0,
+     "brokenImages": [],
+     "emoji": [],
+     "videosNoPoster": 0
+    },
+    "hero": {
+     "text": "光的房间",
+     "words": 1,
+     "chars": 4,
+     "lines": 1,
+     "size": 52,
+     "vw": 13.3,
+     "font": "Songti SC",
+     "weight": 400,
+     "tracking": 0.16,
+     "leading": 1.15,
+     "upper": false,
+     "italic": false,
+     "mono": false,
+     "align": "left",
+     "position": "center",
+     "widthRatio": 0.88,
+     "top": 101,
+     "tag": "h1",
+     "kind": "heading"
+    },
+    "h1": {
+     "text": "光的房间",
+     "words": 1,
+     "lines": 1,
+     "size": 52,
+     "font": "Songti SC"
+    },
+    "headings": [
+     {
+      "text": "光的房间",
+      "words": 1,
+      "chars": 4,
+      "lines": 1,
+      "size": 52,
+      "vw": 13.3,
+      "font": "Songti SC",
+      "weight": 400,
+      "tracking": 0.16,
+      "leading": 1.15,
+      "upper": false,
+      "italic": false,
+      "mono": false,
+      "align": "left",
+      "position": "center",
+      "widthRatio": 0.88,
+      "top": 101,
+      "tag": "h1",
+      "kind": "heading"
+     },
+     {
+      "text": "颜色",
+      "words": 1,
+      "chars": 2,
+      "lines": 1,
+      "size": 26,
+      "vw": 6.7,
+      "font": "Songti SC",
+      "weight": 400,
+      "tracking": 0.24,
+      "leading": 1.7,
+      "upper": false,
+      "italic": false,
+      "mono": false,
+      "align": "left",
+      "position": "left",
+      "widthRatio": 0.17,
+      "top": 820,
+      "tag": "h2",
+      "kind": "heading"
+     },
+     {
+      "text": "字体",
+      "words": 1,
+      "chars": 2,
+      "lines": 1,
+      "size": 26,
+      "vw": 6.7,
+      "font": "Songti SC",
+      "weight": 400,
+      "tracking": 0.24,
+      "leading": 1.7,
+      "upper": false,
+      "italic": false,
+      "mono": false,
+      "align": "left",
+      "position": "left",
+      "widthRatio": 0.17,
+      "top": 1253,
+      "tag": "h2",
+      "kind": "heading"
+     },
+     {
+      "text": "最长的 白昼",
+      "words": 2,
+      "chars": 6,
+      "lines": 2,
+      "size": 44,
+      "vw": 11.3,
+      "font": "Songti SC",
+      "weight": 400,
+      "tracking": 0.14,
+      "leading": 1.2,
+      "upper": false,
+      "italic": false,
+      "mono": false,
+      "align": "left",
+      "position": "center",
+      "widthRatio": 0.88,
+      "top": 1404,
+      "tag": "p",
+      "kind": "statement"
+     },
+     {
+      "text": "光的房间",
+      "words": 1,
+      "chars": 4,
+      "lines": 1,
+      "size": 26,
+      "vw": 6.7,
+      "font": "Songti SC",
+      "weight": 400,
+      "tracking": 0.1,
+      "leading": 1.7,
+      "upper": false,
+      "italic": false,
+      "mono": false,
+      "align": "left",
+      "position": "right",
+      "widthRatio": 0.29,
+      "top": 1729,
+      "tag": "span",
+      "kind": "heading"
+     },
+     {
+      "text": "版式",
+      "words": 1,
+      "chars": 2,
+      "lines": 1,
+      "size": 26,
+      "vw": 6.7,
+      "font": "Songti SC",
+      "weight": 400,
+      "tracking": 0.24,
+      "leading": 1.7,
+      "upper": false,
+      "italic": false,
+      "mono": false,
+      "align": "left",
+      "position": "left",
+      "widthRatio": 0.17,
+      "top": 2180,
+      "tag": "h2",
+      "kind": "heading"
+     },
+     {
+      "text": "原则",
+      "words": 1,
+      "chars": 2,
+      "lines": 1,
+      "size": 26,
+      "vw": 6.7,
+      "font": "Songti SC",
+      "weight": 400,
+      "tracking": 0.24,
+      "leading": 1.7,
+      "upper": false,
+      "italic": false,
+      "mono": false,
+      "align": "left",
+      "position": "left",
+      "widthRatio": 0.17,
+      "top": 2921,
+      "tag": "h2",
+      "kind": "heading"
+     }
+    ],
+    "headingSummary": {
+     "count": 7,
+     "maxLines": 2,
+     "over2Lines": 0,
+     "statements": 1,
+     "centered": 0,
+     "medianWords": 1,
+     "mixedFontHeadings": 0
+    },
+    "type": {
+     "families": [
+      {
+       "family": "system-ui",
+       "share": 0.92,
+       "mono": false
+      },
+      {
+       "family": "Songti SC",
+       "share": 0.08,
+       "mono": false
+      }
+     ],
+     "familyCount": 2,
+     "sizes": [
+      10,
+      11,
+      12,
+      13,
+      14,
+      17,
+      18,
+      19,
+      20,
+      26,
+      44,
+      52
+     ],
+     "sizeCount": 12,
+     "notLoaded": [],
+     "body": null,
+     "measureChars": null,
+     "max": {
+      "size": 52,
+      "vw": 13.3,
+      "font": "Songti SC",
+      "text": "光的房间"
+     },
+     "monoShare": 0,
+     "monoProseShare": 0,
+     "monoFamilies": [],
+     "monoSamples": [],
+     "microLabels": 6,
+     "microLabelShare": 0.14,
+     "microSamples": [
+      "以下两色只在光的物理渲染中出现，永远不上 UI。那是展品，不是标签。",
+      "#FF8246",
+      "#9BC6F2",
+      "DISPLAY · SONGTI / SERIF",
+      "INSTRUMENT · SYSTEM UI",
+      "UI 退到暗部，金色只标记当前与时间"
+     ],
+     "upperShare": 0.14,
+     "centerShare": 0,
+     "smallText": 13
+    },
+    "eyebrows": [
+     {
+      "text": "DISPLAY · SONGTI / SERIF",
+      "above": "最长的 白昼",
+      "upper": true,
+      "tracked": true,
+      "mono": false,
+      "pill": false,
+      "size": 11,
+      "top": 1368
+     }
+    ],
+    "numbered": [],
+    "color": {
+     "bodyBg": "#0b0c10",
+     "bodyBgHsl": {
+      "h": 228,
+      "s": 0.19,
+      "l": 0.05
+     },
+     "dark": true,
+     "sectionBgs": [
+      {
+       "color": "#0f1118",
+       "top": 386,
+       "hsl": {
+        "h": 227,
+        "s": 0.23,
+        "l": 0.08
+       }
+      }
+     ],
+     "textColors": [
+      {
+       "color": "#6a6558",
+       "share": 0.44
+      },
+      {
+       "color": "#a8a294",
+       "share": 0.27
+      },
+      {
+       "color": "#c8c3b8",
+       "share": 0.22
+      },
+      {
+       "color": "#0b0c10",
+       "share": 0.04
+      },
+      {
+       "color": "#d4a548",
+       "share": 0.03
+      }
+     ],
+     "button": null,
+     "lowContrast": [
+      {
+       "text": "#6A6558",
+       "ratio": 3.4,
+       "need": 4.5,
+       "size": 10,
+       "fg": "#0b0c10",
+       "bg": "#6a6558"
+      },
+      {
+       "text": "#FF8246",
+       "ratio": 3.4,
+       "need": 4.5,
+       "size": 10,
+       "fg": "#6a6558",
+       "bg": "#0b0c10"
+      },
+      {
+       "text": "#9BC6F2",
+       "ratio": 3.4,
+       "need": 4.5,
+       "size": 10,
+       "fg": "#6a6558",
+       "bg": "#0b0c10"
+      },
+      {
+       "text": "DISPLAY · SONGTI / SERIF",
+       "ratio": 3.4,
+       "need": 4.5,
+       "size": 11,
+       "fg": "#6a6558",
+       "bg": "#0b0c10"
+      },
+      {
+       "text": "INSTRUMENT · SYSTEM UI",
+       "ratio": 3.4,
+       "need": 4.5,
+       "size": 11,
+       "fg": "#6a6558",
+       "bg": "#0b0c10"
+      },
+      {
+       "text": "展签标题",
+       "ratio": 3.4,
+       "need": 4.5,
+       "size": 11,
+       "fg": "#6a6558",
+       "bg": "#0b0c10"
+      }
+     ]
+    },
+    "buttons": {
+     "count": 0,
+     "inHero": 0,
+     "withShadow": 0,
+     "withGradient": 0,
+     "mono": 0,
+     "upper": 0,
+     "heroLabels": []
+    },
+    "surfaces": {
+     "shadowStatic": 0,
+     "shadowOverlay": 0,
+     "shadowSamples": [],
+     "gradients": 2,
+     "scrims": 0,
+     "gradientSamples": [
+      "div.beam → linear-gradient(200deg, rgba(212, 165, 72, 0.32), rgba(212, 165, 72, 0.02))",
+      "div.mini-beam → linear-gradient(200deg, rgba(212, 165, 72, 0.2), rgba(212, 165, 72, 0.02))"
+     ],
+     "gradientText": 0,
+     "hairlines": 10,
+     "hairlineSamples": [
+      "div.scale-list 342px",
+      "div.scale-row.display 342px",
+      "div.scale-row.display 342px",
+      "div.scale-row.body 342px",
+      "div.scale-row.small 342px"
+     ],
+     "outlinedBoxes": 0,
+     "dashed": 0,
+     "blurred": 0,
+     "roundedBoxes": 0,
+     "boxRadius": 0,
+     "squareMedia": 0,
+     "roundedMedia": 0,
+     "mediaRadius": 0,
+     "textShadow": 0,
+     "cardRows": []
+    },
+    "heroMedia": [],
+    "nav": {
+     "links": 0,
+     "fixed": false,
+     "height": 752,
+     "floatingPill": false,
+     "blur": false
+    },
+    "fontsLoaded": []
+   },
+   "layout": {
+    "viewport": {
+     "w": 390,
+     "h": 844
+    },
+    "pageH": 3707,
+    "margins": {
+     "left": 24,
+     "right": 28
+    },
+    "sections": [
+     {
+      "sel": "header.plaque",
+      "tag": "header",
+      "top": 0,
+      "height": 752,
+      "words": 25,
+      "media": 0,
+      "middle": 0,
+      "heading": {
+       "text": "光的房间",
+       "size": 52,
+       "tag": "h1"
+      },
+      "left": 24,
+      "right": 57,
+      "textLeft": 24,
+      "textRight": 57,
+      "fullBleed": false,
+      "footer": false,
+      "hero": true,
+      "continues": false,
+      "pinned": false
+     },
+     {
+      "sel": "section.chapter",
+      "tag": "section",
+      "top": 752,
+      "height": 434,
+      "words": 16,
+      "media": 0,
+      "middle": 0,
+      "heading": {
+       "text": "颜色",
+       "size": 26,
+       "tag": "h2"
+      },
+      "left": 24,
+      "right": 29,
+      "textLeft": 24,
+      "textRight": 29,
+      "fullBleed": false,
+      "footer": false,
+      "hero": false,
+      "continues": false,
+      "pinned": false
+     },
+     {
+      "sel": "section.chapter",
+      "tag": "section",
+      "top": 1186,
+      "height": 927,
+      "words": 59,
+      "media": 0,
+      "middle": 0,
+      "heading": {
+       "text": "最长的",
+       "size": 44,
+       "tag": "p"
+      },
+      "left": 24,
+      "right": 27,
+      "textLeft": 24,
+      "textRight": 27,
+      "fullBleed": false,
+      "footer": false,
+      "hero": false,
+      "continues": false,
+      "pinned": false
+     },
+     {
+      "sel": "section.chapter",
+      "tag": "section",
+      "top": 2113,
+      "height": 741,
+      "words": 30,
+      "media": 0,
+      "middle": 0,
+      "heading": {
+       "text": "版式",
+       "size": 26,
+       "tag": "h2"
+      },
+      "left": 24,
+      "right": 28,
+      "textLeft": 24,
+      "textRight": 28,
+      "fullBleed": false,
+      "footer": false,
+      "hero": false,
+      "continues": false,
+      "pinned": false
+     },
+     {
+      "sel": "section.chapter",
+      "tag": "section",
+      "top": 2853,
+      "height": 705,
+      "words": 16,
+      "media": 0,
+      "middle": 0,
+      "heading": {
+       "text": "原则",
+       "size": 26,
+       "tag": "h2"
+      },
+      "left": 24,
+      "right": 43,
+      "textLeft": 24,
+      "textRight": 43,
+      "fullBleed": false,
+      "footer": false,
+      "hero": false,
+      "continues": false,
+      "pinned": false
+     },
+     {
+      "sel": "footer",
+      "tag": "footer",
+      "top": 3558,
+      "height": 149,
+      "words": 11,
+      "media": 0,
+      "middle": 0,
+      "heading": null,
+      "left": 24,
+      "right": 38,
+      "textLeft": 24,
+      "textRight": 38,
+      "fullBleed": false,
+      "footer": true,
+      "hero": false,
+      "continues": false,
+      "pinned": false
+     }
+    ],
+    "gaps": [],
+    "h1s": [
+     {
+      "text": "光的房间",
+      "size": 52,
+      "top": 101,
+      "firstScreen": true
+     }
+    ],
+    "edgeText": [],
+    "edges": [
+     {
+      "x": 24,
+      "n": 5
+     }
+    ],
+    "leftBlocks": 5,
+    "bodySize": 11,
+    "stage": false,
+    "explains": true,
+    "slivers": [],
+    "voidShare": 0,
+    "voidBox": null
+   },
+   "app": null,
+   "consoleErrors": []
+  }
+ ],
+ "findings": [
+  {
+   "level": "FAIL",
+   "id": "eyebrow",
+   "width": 1440,
+   "message": "1 eyebrow/kicker label(s) above headings: \"DISPLAY · SONGTI / SERIF\" above \"最长的 白昼\"",
+   "fix": "Delete them. If the label carried real information, fold it into the headline or the supporting sentence.",
+   "alsoAt": [
+    768,
+    390
+   ]
+  },
+  {
+   "level": "FAIL",
+   "id": "micro-label",
+   "width": 1440,
+   "message": "6 tiny uppercase letter-spaced labels (e.g. \"以下两色只在光的物理渲染中出现，永远不上 UI。那是展品，不是标签。\", \"#FF8246\", \"#9BC6F2\", \"DISPLAY · SONGTI / SERIF\").",
+   "fix": "Use sentence-case text at a readable size, or delete the label.",
+   "alsoAt": [
+    768,
+    390
+   ]
+  },
+  {
+   "level": "FAIL",
+   "id": "gradient",
+   "width": 1440,
+   "message": "2 gradient fill(s): div.beam → linear-gradient(200deg, rgba(212, 165, 72, 0.32), rgba(212, 165, 72, 0.02)) | div.mini-beam → linear-gradient(200deg, rgba(212, 165, 72, 0.2), rgba(212, 165, 72, 0.02))",
+   "fix": "Use a flat colour or a real image. The only gradient allowed by default is a neutral scrim over a photo for legibility.",
+   "alsoAt": [
+    768,
+    390
+   ]
+  },
+  {
+   "level": "FAIL",
+   "id": "hairline",
+   "width": 1440,
+   "message": "10 thin rule(s)/divider line(s): div.scale-list 992px | div.scale-row.display 992px | div.scale-row.display 992px | div.scale-row.body 992px",
+   "fix": "Delete. Separate with space, a tone change, or scale. Lines are only for real tables and form fields.",
+   "alsoAt": [
+    768,
+    390
+   ]
+  },
+  {
+   "level": "WARN",
+   "id": "contrast",
+   "width": 1440,
+   "message": "Low-contrast text: \"#6A6558\" 3.4:1 needs 4.5:1; \"#FF8246\" 3.4:1 needs 4.5:1; \"#9BC6F2\" 3.4:1 needs 4.5:1; \"DISPLAY · SONGTI / SERIF\" 3.4:1 needs 4.5:1",
+   "fix": "Darken or lighten the text colour.",
+   "alsoAt": [
+    768,
+    390
+   ]
+  },
+  {
+   "level": "WARN",
+   "id": "size-count",
+   "width": 1440,
+   "message": "12 different font sizes (10, 11, 12, 13, 14, 18, 19, 24, 26, 28, 84, 112).",
+   "fix": "A page needs about five: display, heading, lead, body, small.",
+   "alsoAt": [
+    768,
+    390
+   ]
+  },
+  {
+   "level": "WARN",
+   "id": "first-action",
+   "width": 1440,
+   "message": "No visible button in the first screen.",
+   "fix": "Give the one primary action a real button in the first screen (a filled or solid-bordered control, 44px or taller), not only a link in the navigation.",
+   "alsoAt": [
+    768,
+    390
+   ]
+  },
+  {
+   "level": "FAIL",
+   "id": "few-pictures",
+   "width": 1440,
+   "message": "Only 1 picture(s) on the page (0 photographs, footage or raster images, 1 interface fragments). Drawings in SVG do not count.",
+   "fix": "Find real pictures of the subject's world with scripts/assets.mjs (photographs, archival images, maps, engravings, footage), download them to assets/ and give them room: a hero picture, one per section that has a subject, a full-width band. At least four, usually six to twelve."
+  },
+  {
+   "level": "WARN",
+   "id": "no-footage",
+   "width": 1440,
+   "message": "No video anywhere on the page.",
+   "fix": "Look for one honest clip with scripts/assets.mjs --video (the place, the material, the process) and use it as a muted loop with a poster frame. Defend its absence only if no clip fits the subject."
+  },
+  {
+   "level": "FAIL",
+   "id": "small-text",
+   "width": 1440,
+   "message": "13 text blocks under 13px.",
+   "fix": "Nothing meant to be read goes below 13px.",
+   "alsoAt": [
+    768,
+    390
+   ]
+  },
+  {
+   "level": "WARN",
+   "id": "blank-gap",
+   "width": 1440,
+   "message": "A 504px stretch at 2052px holds nothing.",
+   "fix": "Check that it is a deliberate rest (once per page at most); otherwise close it to the normal section gap."
+  },
+  {
+   "level": "FAIL",
+   "id": "still-page",
+   "width": 1440,
+   "message": "Only 0 element(s) moved while the page loaded and scrolled.",
+   "fix": "Build the motion layer (SKILL.md step 9, references/motion.md): the signature move, an entrance for the parts of every section, feedback on every control, and one moving picture. Transform and opacity only, with a reduced-motion fallback."
+  },
+  {
+   "level": "FAIL",
+   "id": "empty-screens",
+   "width": 1440,
+   "message": "2 of 4 desktop screens are almost empty ground (under 20% of the screen holds text, a picture or a colour field): screens 2, 4.",
+   "fix": "An empty screen is a rest only once per page. Elsewhere it means the section is underbuilt: set its content larger, give it the full information, put it on a colour field, or cut it."
+  }
+ ],
+ "images": [
+  {
+   "viewport": "desktop",
+   "width": 1440,
+   "fold": "D:\\ai项目（自用）\\room-of-light\\.taste-skill\\demo2\\desktop-fold.jpg",
+   "pages": [
+    "D:\\ai项目（自用）\\room-of-light\\.taste-skill\\demo2\\desktop-page-01.jpg"
+   ],
+   "film": []
+  },
+  {
+   "viewport": "tablet",
+   "width": 768,
+   "fold": "D:\\ai项目（自用）\\room-of-light\\.taste-skill\\demo2\\tablet-fold.jpg",
+   "pages": [
+    "D:\\ai项目（自用）\\room-of-light\\.taste-skill\\demo2\\tablet-page-01.jpg"
+   ],
+   "film": []
+  },
+  {
+   "viewport": "mobile",
+   "width": 390,
+   "fold": "D:\\ai项目（自用）\\room-of-light\\.taste-skill\\demo2\\mobile-fold.jpg",
+   "pages": [
+    "D:\\ai项目（自用）\\room-of-light\\.taste-skill\\demo2\\mobile-page-01.jpg"
+   ],
+   "film": []
+  }
+ ]
+}
