@@ -104,6 +104,17 @@ function buildDial() {
       ' A' + inner + ' ' + inner + ' 0 0 0 ' + p1x.toFixed(1) + ' ' + p1y.toFixed(1) + ' Z');
     wedge.setAttribute('class', 'wedge');
     wedge.setAttribute('data-term', i);
+    // WCAG AA：24 个扇区逐一可聚焦、有角色与可读名称
+    wedge.setAttribute('tabindex', '0');
+    wedge.setAttribute('role', 'button');
+    wedge.setAttribute('aria-label', SunModel.termName(i));
+    // Enter/Space 激活（SVG path 非原生按钮，需手动映射）
+    wedge.addEventListener('keydown', function (e) {
+      if (e.code === 'Enter' || e.code === 'Space') {
+        e.preventDefault();
+        setTerm(i);
+      }
+    });
     dialRing.appendChild(wedge);
   }
 

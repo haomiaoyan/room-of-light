@@ -159,6 +159,12 @@ html, body {
 #dial .term.cur { fill: var(--text-term-current); }
 
 #dial .wedge { fill: transparent; cursor: pointer; }
+#dial .wedge:focus-visible {
+  fill: var(--gold-hover);
+  outline: none;
+  stroke: var(--gold);
+  stroke-width: 1.5;
+}
 
 #dial .center-name {
   font-family: var(--font-display);
