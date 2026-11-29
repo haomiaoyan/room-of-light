@@ -1,10 +1,16 @@
 # 光的房间
 
+**仓库** · [github.com/haomiaoyan/room-of-light](https://github.com/haomiaoyan/room-of-light)
+
 一扇能看一整年的窗。
 
 朝东的房间，二十四节气，一天的光。拖动时刻，看光斑从长到短、从橙红到白金；转动轮盘，看同一时刻的光在四季里如何不同。冬至清晨，低角度的光束会斜穿整个房间，把光斑打上西墙。
 
 零依赖。双击 `index.html` 即可运行，不需要构建、服务器或联网。
+
+| 展墙 · 推门之前 | 房间 · 夏至 09:30 |
+|---|---|
+| ![展墙首屏：宋体铭牌与光束剪影](docs/screenshots/vestibule.jpg) | ![房间内景：光束、四季树、节气轮盘](docs/screenshots/room.jpg) |
 
 ## 运行
 
@@ -56,7 +62,7 @@
 - [Token 速查表](docs/design-system/01-token-table.md) / [组件规格](docs/design-system/02-component-specs.md)
 - [决策记录](docs/decisions.md) / [打磨日志](docs/polish-log.md)
 
-三个初稿方向留在 `design-demos/direction-{a,b,c}.html`：极简线稿、水彩插画、电影光影（最终选 C）。
+三个初稿方向都可直接打开对照：[极简线稿](design-demos/direction-a.html) · [水彩插画](design-demos/direction-b.html) · [电影光影](design-demos/direction-c.html)（最终选 C）。
 
 ## 结构
 
@@ -85,3 +91,9 @@ node tools/verify-file-protocol.mjs
 ## 操作方式一览
 
 双击打开 → 推门入室 → 拖时刻看一天 → 转轮盘看四季 → 切到冬至 9:30 看那束光。
+
+## 链接
+
+- [GitHub 仓库](https://github.com/haomiaoyan/room-of-light) — 源码、设计文档与版本标签
+- [主程序](index.html) — 下载或克隆后双击打开
+- [视觉方向演示页](direction-demo.html) — 配色、字体、版式 token 的可视化说明
