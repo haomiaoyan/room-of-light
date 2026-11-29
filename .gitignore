@@ -10,3 +10,4 @@ Thumbs.db
 # 编辑器 / 运行环境
 node_modules/
 *.log
+tools/.icon-preview.png
