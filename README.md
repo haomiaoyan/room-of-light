@@ -1,6 +1,6 @@
 # 光的房间
 
-**仓库** · [github.com/haomiaoyan/room-of-light](https://github.com/haomiaoyan/room-of-light)
+**在线预览** · [haomiaoyan.github.io/room-of-light](https://haomiaoyan.github.io/room-of-light/)　｜　**仓库** · [github.com/haomiaoyan/room-of-light](https://github.com/haomiaoyan/room-of-light)
 
 一扇能看一整年的窗。
 
@@ -94,6 +94,7 @@ node tools/verify-file-protocol.mjs
 
 ## 链接
 
+- [在线预览](https://haomiaoyan.github.io/room-of-light/) — GitHub Pages 部署，打开即玩
 - [GitHub 仓库](https://github.com/haomiaoyan/room-of-light) — 源码、设计文档与版本标签
 - [主程序](index.html) — 下载或克隆后双击打开
 - [视觉方向演示页](direction-demo.html) — 配色、字体、版式 token 的可视化说明
